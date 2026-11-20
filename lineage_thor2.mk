@@ -12,11 +12,11 @@ $(call inherit-product, device/lens/thor2/device.mk)
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
-PRODUCT_DEVICE              := thor2  # aospdtgen says thor2 and dumpyara says mssi_32_ago_h_ww
 PRODUCT_NAME                := lineage_thor2
+PRODUCT_DEVICE              := thor2    
+PRODUCT_MANUFACTURER        := lens       
 PRODUCT_BRAND               := ALT
 PRODUCT_MODEL               := AT-M140
-PRODUCT_MANUFACTURER        := lens
 
 PRODUCT_GMS_CLIENTID_BASE   := android-alt
 
