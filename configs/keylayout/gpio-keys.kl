@@ -1,4 +1,6 @@
+#
 # Event0
+#
 
 key 114     VOLUME_DOWN
 key 62      "KEY_VENDOR"    # Side "SOS" button

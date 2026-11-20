@@ -1,4 +1,6 @@
+#
 # Event2
+#
 
 # Lid open/close
 
@@ -13,9 +15,10 @@ key 158     BACK
 
 # Proprietary keys
 
-key 59      "KEY_VENDOR"    # Contacts key
-key 60      "KEY_VENDOR"    # Mail key
+key 59      CONTACTS        # Contacts key
+key 60      MAIL            # Mail key
 key 61      "KEY_VENDOR"    # Star key
+key 212     CAMERA          # Camera key
 
 
 # D-pad 
