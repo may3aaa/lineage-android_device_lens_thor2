@@ -101,7 +101,9 @@ PRODUCT_PACKAGES += \
     multi_init.rc \
 
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/rootdir/etc/fstab.mt6765:$(TARGET_VENDOR_RAMDISK_OUT)/first_stage_ramdisk/fstab.mt6765
+    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/vendor_ramdisk/modules,$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/modules) \
+    $(LOCAL_PATH)/vendor_ramdisk/first_stage_ramdisk/fstab.mt6765:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.mt6765 \
+    $(LOCAL_PATH)/vendor_ramdisk/init.recovery.mt6765.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.mt6765.rc
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \

@@ -6,7 +6,7 @@ ro.product.odm.brand=ALT
 ro.product.odm.device=thor2
 ro.product.odm.manufacturer=lens
 ro.product.odm.model=AT-M140
-ro.product.odm.name=alt_thor2
+ro.product.odm.name=lineage_thor2
 ro.odm.product.cpu.abilist=armeabi-v7a,armeabi
 ro.odm.product.cpu.abilist32=armeabi-v7a,armeabi
 ro.odm.product.cpu.abilist64=
@@ -17,9 +17,9 @@ ro.odm.build.id=UP1A.231005.007
 ro.odm.build.tags=release-keys
 ro.odm.build.type=user
 ro.odm.build.version.incremental=RY07260901S
-ro.odm.build.version.release=12
-ro.odm.build.version.release_or_codename=12
-ro.odm.build.version.sdk=31
+ro.odm.build.version.release=14
+ro.odm.build.version.release_or_codename=14
+ro.odm.build.version.sdk=34
 ####################################
 # from variable ADDITIONAL_ODM_PROPERTIES
 ####################################
