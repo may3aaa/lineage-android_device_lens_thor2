@@ -1294,3 +1294,9 @@ vendor/res/images/lcd_test_01.png
 vendor/res/images/lcd_test_02.png
 vendor/res/sound/ringtone.wav
 vendor/res/sound/testpattern1.wav
+
+# OEM application for handling outer (sub) LCD display
+system_ext/app/ls_app_subdisplay/ls_app_subdisplay.apk;PRESIGNED 
+
+# OEM application for FM radio
+system_ext/app/ls_fmradio/ls_fmradio.apk;PRESIGNED
