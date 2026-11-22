@@ -2,10 +2,29 @@
 
 
 #### Table of Contents
-- [Device Specifications](#Device_Specifications)
+- [Information](#info)
+- [Features](#features)
+- [How to Build](#how2build)
+- [Device Specifications](#specs)
 - [Copyright](#Copyright)
 
-<h2 id="Device_Specifications">Device Specifications</h2>
+This repository contains an unofficial device tree for Lineage OS 21 for the ALT MIVE Style Folder 2 (AT-M140; codenamed _"thor2"_). 
+
+<h2 id="info">Information</h2>
+This is an unofficial device tree for building Lineage OS 21 (Android 14) for the AT-M140. Unfortunately since the source code for the kernel is not publicly available, this build works with a precompiled kernel.
+
+The vendor tree is located at [may3aaa/lineage-android_vendor_lens_thor2](https://github.com/may3aaa/lineage-android_vendor_lens_thor2).
+
+<h2 id="how2build">How to Build</h2>
+
+<h2 id="features">Status Table</h2>
+
+| Aspect            | Working?      |  Notes                                                     |
+| ----------------: | :--------:       | :--------------------------------------------------------  |
+| Recovery          | ✓ Yes        | Lineage Recovery is bootable and functions as normal       |
+| Bootable?         | ✗ No    | Does not boot. Stuck at 'Installing System update'
+
+<h2 id="specs">Device Specifications</h2>
 
 | Component                        | Specification                                           |
 | ----------------------------: | :---------------------------------------------------------- |
