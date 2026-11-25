@@ -20,7 +20,7 @@ The vendor tree is located at [may3aaa/lineage-android_vendor_lens_thor2](https:
 <h2 id="features">Status Table</h2>
 
 | Aspect            | Working?      |  Notes                                                     |
-| ----------------: | :--------:       | :--------------------------------------------------------  |
+| :---------------- | :--------:       | :--------------------------------------------------------  |
 | Recovery          | ✓ Yes        | Lineage Recovery is bootable and functions as normal       |
 | Bootable?         | ✗ No    | Does not boot. Stuck at 'Installing System update'
 

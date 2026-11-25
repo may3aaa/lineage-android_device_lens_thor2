@@ -7,15 +7,14 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
 
 # A/B
-$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
-
-PRODUCT_PACKAGES += \
-    android.hardware.boot@1.2-impl.recovery 
-
 PRODUCT_PACKAGES += \
     update_engine \
     update_engine_sideload \
     update_verifier
+$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
+
+PRODUCT_PACKAGES += \
+    android.hardware.boot@1.2-impl.recovery 
 
 AB_OTA_POSTINSTALL_CONFIG += \
     RUN_POSTINSTALL_system=true \
@@ -53,8 +52,8 @@ PRODUCT_ENABLE_UFFD_GC := false
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/idc/thor2.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/thor2.idc
 
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/keychars/thor2.kcm:$(TARGET_COPY_OUT_VENDOR)/usr/keychars/thor2.kcm
+# PRODUCT_COPY_FILES += \
+#     $(LOCAL_PATH)/configs/keychars/thor2.kcm:$(TARGET_COPY_OUT_VENDOR)/usr/keychars/thor2.kcm
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/keylayout/mtk-kpd.kl:$(TARGET_COPY_OUT_SYSTEM)/usr/keylayout/mtk-kpd.kl \
@@ -101,7 +100,7 @@ PRODUCT_PACKAGES += \
     multi_init.rc \
 
 PRODUCT_COPY_FILES += \
-    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/vendor_ramdisk/modules,$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/modules) \
+    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/vendor_ramdisk/lib/modules,$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/modules) \
     $(LOCAL_PATH)/vendor_ramdisk/first_stage_ramdisk/fstab.mt6765:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.mt6765 \
     $(LOCAL_PATH)/vendor_ramdisk/init.recovery.mt6765.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.mt6765.rc
 
