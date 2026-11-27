@@ -3,8 +3,6 @@
 # Audio
 vendor/bin/hw/android.hardware.audio.service.mediatek
 vendor/etc/init/android.hardware.audio.service.mediatek.rc
-vendor/lib/hw/audio.primary.mt6765.so
-vendor/lib/hw/audio.r_submix.mt6765.so
 vendor/lib/audio_common-aidl-cpp.so
 vendor/lib/libaedv.so
 vendor/lib/libaudiotoolkit_vendor.so
@@ -158,9 +156,6 @@ vendor/bin/hw/camerahalserver
 vendor/etc/init/camerahalserver.rc
 vendor/lib/hw/vendor.mediatek.hardware.camera.bgservice@1.1-impl.so
 vendor/lib/hw/vendor.mediatek.hardware.camera.lomoeffect@1.0-impl.so
-vendor/lib/mt6765/libdpframework.so
-vendor/lib/mt6765/libmtk_drvb.so
-vendor/lib/mt6765/libpq_prot.so
 vendor/lib/gc05a2_mipi_raw_IdxMgr.so
 vendor/lib/gc05a2a_mipi_raw_IdxMgr.so
 vendor/lib/gc08a8_mipi_raw_IdxMgr.so
@@ -348,7 +343,6 @@ vendor/lib/egl/libMEOW_gift.so
 vendor/lib/egl/libMEOW_qt.so
 vendor/lib/egl/libMEOW_trace.so
 vendor/lib/hw/gralloc.rogue.so
-vendor/lib/hw/hwcomposer.mt6765.so
 vendor/lib/hw/vendor.mediatek.hardware.mms@1.6-impl.so
 vendor/lib/hw/vendor.mediatek.hardware.pq@2.15-impl.so
 vendor/lib/libDefaultFpsActor.so
@@ -450,7 +444,6 @@ vendor/lib/vendor.mediatek.hardware.keymaster_attestation@1.1.so
 
 # Light
 vendor/bin/hw/android.hardware.lights-service.mediatek
-vendor/lib/hw/lights.mt6765.so
 
 # Media
 system_ext/lib/libged_sys.so
@@ -591,7 +584,6 @@ vendor/etc/init/android.hardware.secure_element@1.2-service-mediatek.rc
 # Sensors
 vendor/bin/hw/android.hardware.sensors@2.0-service.multihal-mediatek
 vendor/etc/init/android.hardware.sensors@2.0-service.multihal-mediatek.rc
-vendor/lib/hw/sensors.mt6765.so
 vendor/lib/libksensor.so
 
 # Sensors configs
@@ -678,8 +670,6 @@ vendor/etc/.tp/.thermal_policy_03
 vendor/etc/.tp/.thermal_policy_05
 vendor/etc/.tp/thermal.conf
 vendor/etc/.tp/thermal.off.conf
-vendor/etc/apdb/APDB_MT6765_S01__W2422
-vendor/etc/apdb/APDB_MT6765_S01__W2422_ENUM
 vendor/etc/audio_param_lgu/AudioParamOptions.xml
 vendor/etc/audio_param_lgu/AudioParamOptions_vext.xml
 vendor/etc/audio_param_lgu/BtInfo_AudioParam.xml
@@ -1028,7 +1018,6 @@ vendor/etc/ecc_list_preference.xml
 vendor/etc/factory.ini
 vendor/etc/fstab.enableswap
 vendor/etc/fstb.cfg
-vendor/etc/init.insmod.mt6765.cfg
 vendor/etc/mtk_omx_core.cfg
 vendor/etc/mtk_platform_codecs_config.xml
 vendor/etc/partition_permission.sh
@@ -1280,7 +1269,6 @@ vendor/lib/modules/main2af.ko
 vendor/lib/modules/main3af.ko
 vendor/lib/modules/mainaf.ko
 vendor/lib/modules/mcdi.ko
-vendor/lib/modules/mdp_drv_mt6765.ko
 vendor/lib/modules/mediatek_dcm_v1.ko
 vendor/lib/modules/mediatek_eem.ko
 vendor/lib/modules/mediatek_static_power.ko
@@ -1314,7 +1302,6 @@ vendor/lib/modules/mtk-dvfsrc-helper.ko
 vendor/lib/modules/mtk-dvfsrc-start.ko
 vendor/lib/modules/mtk_dynamic_loading_throttling.ko
 vendor/lib/modules/mtk_fpsgo.ko
-vendor/lib/modules/mtk_gpufreq_mt6765.ko
 vendor/lib/modules/mtk_gpufreq_wrapper.ko
 vendor/lib/modules/mtk_gpu_hal.ko
 vendor/lib/modules/mtk_gpu_power_throttling.ko
@@ -1367,7 +1354,6 @@ vendor/lib/modules/mtk_tinysys_ipi.ko
 vendor/lib/modules/mtk_u_ether.ko
 vendor/lib/modules/mtk_usb_f_rndis.ko
 vendor/lib/modules/nvmem-mt635x-efuse.ko
-vendor/lib/modules/pvrsrvkm_mt6765.ko
 vendor/lib/modules/qmaX981.ko
 vendor/lib/modules/reboot-mode.ko
 vendor/lib/modules/rps_perf.ko
@@ -1398,6 +1384,22 @@ vendor/lib/modules/widevine_driver.ko
 vendor/lib/modules/wlan_drv_gen4m.ko
 vendor/lib/modules/wmt_chrdev_wifi.ko
 vendor/lib/modules/wmt_drv.ko
+
+# MT6765 modules
+vendor/lib/hw/hwcomposer.mt6765.so
+vendor/lib/modules/pvrsrvkm_mt6765.ko
+vendor/lib/hw/audio.primary.mt6765.so
+vendor/lib/hw/audio.r_submix.mt6765.so
+vendor/lib/mt6765/libdpframework.so
+vendor/lib/mt6765/libmtk_drvb.so
+vendor/lib/mt6765/libpq_prot.so
+vendor/lib/hw/lights.mt6765.so
+vendor/lib/hw/sensors.mt6765.so
+vendor/etc/apdb/APDB_MT6765_S01__W2422
+vendor/etc/apdb/APDB_MT6765_S01__W2422_ENUM
+vendor/etc/init.insmod.mt6765.cfg
+vendor/lib/modules/mdp_drv_mt6765.ko
+vendor/lib/modules/mtk_gpufreq_mt6765.ko
 
 # OEM application for handling outer (sub) LCD display
 system_ext/app/ls_app_subdisplay/ls_app_subdisplay.apk;PRESIGNED 
