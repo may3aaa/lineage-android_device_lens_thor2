@@ -107,8 +107,14 @@ PRODUCT_COPY_FILES += \
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
 
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    ro.adb.secure=0 \
+    ro.debuggable=1\
+    persist.sys.usb.config=adb\
+
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
     ro.adb.secure=0 \
+    ro.debuggable=1\
     persist.sys.usb.config=adb\
 
 # Inherit the proprietary files
