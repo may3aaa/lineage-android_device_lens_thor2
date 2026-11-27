@@ -83,7 +83,10 @@ TARGET_FORCE_PREBUILT_KERNEL            := true
 
 ifeq ($(TARGET_FORCE_PREBUILT_KERNEL),true)
 TARGET_PREBUILT_KERNEL                  := $(DEVICE_PATH)/prebuilts/kernel
-BOARD_PREBUILT_DTBIMAGEG_DIR            := $(DEVICE_PATH)/prebuilts
+TARGET_PREBUILT_DTB                     := $(DEVICE_PATH)/prebuilts/dtb.img
+
+BOARD_MKBOOTIMG_ARGS                    += --dtb $(TARGET_PREBUILT_DTB)
+
 BOARD_PREBUILT_DTBOIMAGE                := $(DEVICE_PATH)/prebuilts/dtbo.img
 endif
 
