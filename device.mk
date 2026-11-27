@@ -37,7 +37,8 @@ PRODUCT_SHIPPING_API_LEVEL := 34
 
 # Display
 PRODUCT_PACKAGES += \
-    android.hardware.graphics.composer@2.1-service 
+    android.hardware.graphics.composer@2.1-service \
+    android.hardware.graphics.composer@2.1-impl
 
 # fastbootd
 PRODUCT_PACKAGES += \
@@ -114,7 +115,7 @@ PRODUCT_SOONG_NAMESPACES += \
 
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
     ro.adb.secure=0 \
-    ro.debuggable=1\
+    ro.debuggable=1 \
     persist.sys.usb.config=adb
 
 # Inherit the proprietary files
