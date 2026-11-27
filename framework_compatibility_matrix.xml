@@ -197,7 +197,7 @@
             <instance>default</instance>
         </interface>
     </hal>
-    <hal format="aidl" optional="false">
+    <hal format="aidl" optional="true">
         <name>vendor.hnlens.hardware.presentation</name>
         <interface>
             <name>ILsPresentation</name>
