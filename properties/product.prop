@@ -1,6 +1,7 @@
 #
 # Product properties for thor2
 #
+#
 
 # Miscellaneous
 dalvik.vm.systemservercompilerfilter=speed-profile

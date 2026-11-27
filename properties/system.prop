@@ -1,6 +1,7 @@
 # 
 # System properties for thor2
 #
+#
 
 # Audio
 ro.audio.silent=0
