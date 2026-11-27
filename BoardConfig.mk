@@ -8,40 +8,33 @@ DEVICE_PATH := device/lens/thor2
 BUILD_BROKEN_DUP_RULES := true
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
 
-# Platform
-TARGET_BOARD_PLATFORM := mt6765
-BOARD_HAS_MTK_HARDWARE := true
-
-# Display
-TARGET_SCREEN_DENSITY := 220
-TARGET_SCREEN_WIDTH := 480
-TARGET_SCREEN_HEIGHT := 800
+# fix (.load)
+BOARD_VENDOR_RAMDISK_DIR := $(DEVICE_PATH)/vendor-ramdisk
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES += \
+    $(wildcard $(DEVICE_PATH)/vendor-ramdisk/lib/modules/.*ko)
 
 # A/B
 AB_OTA_UPDATER := true
-
 AB_OTA_PARTITIONS += \
     boot \
     dtbo \
-    vendor_boot \
-    vbmeta \
+    product \
     system \
     system_ext \
-    product \
-    vendor
-
-TARGET_BOOTLOADER_BOARD_NAME := k65v1_64_ago_g36_a32k64_k510
-TARGET_NO_BOOTLOADER := true
-
-#TARGET_NO_RECOVERY := true
+    vendor \
 
 # Architecture
 TARGET_ARCH := arm
-TARGET_ARCH_VARIANT := armv8-a
+TARGET_ARCH_VARIANT := armv7-a-neon
 TARGET_CPU_ABI := armeabi-v7a
 TARGET_CPU_ABI2 := armeabi
-TARGET_CPU_VARIANT := cortex-a53
+TARGET_CPU_VARIANT := generic
 TARGET_CPU_VARIANT_RUNTIME := cortex-a53
+TARGET_USES_64_BIT_BINDER := true
+
+# Bootloader
+TARGET_BOOTLOADER_BOARD_NAME := k65v1_64_ago_g36_a32k64_k510
+TARGET_NO_BOOTLOADER := true
 
 # Boot Image
 BOARD_BOOT_HEADER_VERSION := 4
@@ -49,7 +42,7 @@ BOARD_RAMDISK_USE_LZ4 := true
 BOARD_KERNEL_SEPERATED_DTBO := true
 
 BOARD_KERNEL_IMAGE_NAME := Image
-BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2 printk.devkmsg=on androidboot.selinux=permissive
+BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2 printk.devkmsg=on androidboot.selinux=permissive panic=5
 BOARD_VNDK_VERSION := current
 BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT := true
 
@@ -63,6 +56,11 @@ BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 BOARD_MKBOOTIMG_ARGS += --ramdisk_offset $(BOARD_RAMDISK_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --dtb_offset $(BOARD_DTB_OFFSET)
+
+# Display
+TARGET_SCREEN_DENSITY := 220
+TARGET_SCREEN_WIDTH := 480
+TARGET_SCREEN_HEIGHT := 800
 
 # Filesystem
 BOARD_PRODUCTIMAGE_FILE_SYSTEM_TYPE := ext4
@@ -115,6 +113,10 @@ TARGET_COPY_OUT_VENDOR := vendor
 BOARD_USES_METADATA_PARTITION := true
 
 -include vendor/lineage/config/BoardConfigReservedSize.mk
+
+# Platform
+TARGET_BOARD_PLATFORM := mt6765
+BOARD_HAS_MTK_HARDWARE := true
 
 # Properties
 #TARGET_ODM_PROP += $(DEVICE_PATH)/properties/odm.prop
