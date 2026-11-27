@@ -35,6 +35,10 @@ PRODUCT_PACKAGES += \
 # API levels
 PRODUCT_SHIPPING_API_LEVEL := 34
 
+# Display
+PRODUCT_PACKAGES += \
+    android.hardware.graphics.composer@2.1-service 
+
 # fastbootd
 PRODUCT_PACKAGES += \
     android.hardware.fastboot@1.1-impl-mock \
@@ -52,7 +56,7 @@ PRODUCT_ENABLE_UFFD_GC := false
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/idc/thor2.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/thor2.idc
 
-# PRODUCT_COPY_FILES += \
+# PRODUCT_COPY_FILES += 
 #     $(LOCAL_PATH)/configs/keychars/thor2.kcm:$(TARGET_COPY_OUT_VENDOR)/usr/keychars/thor2.kcm
 
 PRODUCT_COPY_FILES += \
@@ -71,7 +75,7 @@ PRODUCT_CHARACTERISTICS := default
 
 # Rootdir
 PRODUCT_PACKAGES += \
-    init.insmod.sh \
+    init.insmod.sh 
 
 PRODUCT_PACKAGES += \
     fstab.mt6765 \
@@ -97,7 +101,7 @@ PRODUCT_PACKAGES += \
     meta_init.project.rc \
     meta_init.rc \
     meta_init.vendor.rc \
-    multi_init.rc \
+    multi_init.rc 
 
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/vendor-ramdisk/lib/modules,$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/modules) \
@@ -108,15 +112,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
 
-PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
-    ro.adb.secure=0 \
-    ro.debuggable=1\
-    persist.sys.usb.config=adb\
-
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
     ro.adb.secure=0 \
     ro.debuggable=1\
-    persist.sys.usb.config=adb\
+    persist.sys.usb.config=adb
 
 # Inherit the proprietary files
 $(call inherit-product-if-exists, vendor/lens/thor2/thor2-vendor.mk)
