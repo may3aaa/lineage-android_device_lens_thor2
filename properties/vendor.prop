@@ -1,3 +1,7 @@
+#
+# Vendor properties for thor2
+#
+
 # Bluetooth
 bluetooth.profile.sap.server.enabled=true
 
