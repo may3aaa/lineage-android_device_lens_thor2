@@ -13,9 +13,6 @@ PRODUCT_PACKAGES += \
     update_verifier
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
 
-PRODUCT_PACKAGES += \
-    android.hardware.boot@1.2-impl.recovery 
-
 AB_OTA_POSTINSTALL_CONFIG += \
     RUN_POSTINSTALL_system=true \
     POSTINSTALL_PATH_system=system/bin/otapreopt_script \
@@ -33,12 +30,15 @@ PRODUCT_PACKAGES += \
     otapreopt_script
 
 # API levels
-PRODUCT_SHIPPING_API_LEVEL := 34
+PRODUCT_SHIPPING_API_LEVEL  := 30
+PRODUCT_EXTRA_VNDK_VERSIONS := 34
+
+PRODUCT_PACKAGES += \
+    android.hardware.boot@1.2-impl.recovery 
 
 # Display
 PRODUCT_PACKAGES += \
-    android.hardware.graphics.composer@2.1-service \
-    android.hardware.graphics.composer@2.1-impl
+    android.hardware.graphics.composer@2.1-service 
 
 # fastbootd
 PRODUCT_PACKAGES += \
@@ -105,9 +105,10 @@ PRODUCT_PACKAGES += \
     multi_init.rc 
 
 PRODUCT_COPY_FILES += \
-    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/vendor-ramdisk/lib/modules,$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/modules) \
-    $(LOCAL_PATH)/vendor-ramdisk/first_stage_ramdisk/fstab.mt6765:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.mt6765 \
-    $(LOCAL_PATH)/vendor-ramdisk/init.recovery.mt6765.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.mt6765.rc
+    $(LOCAL_PATH)/rootdir/etc/fstab.mt6895:$(TARGET_COPY_OUT_RAMDISK)/fstab.mt6895
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/etc/fstab.mt6895:$(TARGET_VENDOR_RAMDISK_OUT)/first_stage_ramdisk/fstab.mt6895
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
@@ -120,3 +121,7 @@ PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
 
 # Inherit the proprietary files
 $(call inherit-product-if-exists, vendor/lens/thor2/thor2-vendor.mk)
+
+
+#    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/vendor-ramdisk/lib/modules,$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/modules) 
+#    $(LOCAL_PATH)/vendor-ramdisk/first_stage_ramdisk/fstab.mt6765:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.mt6765 
