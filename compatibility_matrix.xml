@@ -3,10 +3,10 @@
         compatibility_matrix.xml
 -->
 <compatibility-matrix version="4.0" type="device">
-    <hal format="hidl" optional="false">
+    <!-- <hal format="hidl" optional="false">
         <name>android.frameworks.schedulerservice</name>
         <version>1.0</version>
-    </hal>
+    </hal> -->
     <hal format="hidl" optional="false">
         <name>android.frameworks.sensorservice</name>
         <version>1.0</version>
@@ -31,9 +31,9 @@
         <name>android.system.wifi.keystore</name>
         <version>1.0</version>
     </hal>
-    <!-- <vendor-ndk>
+    <vendor-ndk>
         <version>34</version>
-    </vendor-ndk> -->
+    </vendor-ndk>
     <system-sdk>
         <version>34</version>
     </system-sdk>
