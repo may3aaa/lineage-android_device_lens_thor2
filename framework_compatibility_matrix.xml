@@ -1162,7 +1162,7 @@
             <instance>default</instance>
         </interface>
     </hal>
-    <avb>
+    <!-- <avb>
         <vbmeta-version>1.0</vbmeta-version>
-    </avb>
+    </avb> -->
 </compatibility-matrix>

@@ -135,12 +135,14 @@ BOARD_VENDOR_SEPOLICY_DIRS                      += $(DEVICE_PATH)/sepolicy/vendo
 BOARD_SEPOLICY_VERS                             := 31.0
 
 # Verified Boot
-BOARD_AVB_ENABLE                                := true
-BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS                += --flags 3
-BOARD_AVB_VENDOR_BOOT_KEY_PATH                  := external/avb/test/data/testkey_rsa4096.pem
-BOARD_AVB_VENDOR_BOOT_ALGORITHM                 := SHA256_RSA4096
-BOARD_AVB_VENDOR_BOOT_ROLLBACK_INDEX            := 1
-BOARD_AVB_VENDOR_BOOT_ROLLBACK_INDEX_LOCATION   := 1
+BOARD_AVB_ENABLE := false
+BOARD_BUILD_DISABLED_VBMETAIMAGE := true
+# BOARD_AVB_ENABLE                                := true
+# BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS                += --flags 3
+# BOARD_AVB_VENDOR_BOOT_KEY_PATH                  := external/avb/test/data/testkey_rsa4096.pem
+# BOARD_AVB_VENDOR_BOOT_ALGORITHM                 := SHA256_RSA4096
+# BOARD_AVB_VENDOR_BOOT_ROLLBACK_INDEX            := 1
+# BOARD_AVB_VENDOR_BOOT_ROLLBACK_INDEX_LOCATION   := 1
 
 # VINTF
 ODM_MANIFEST_SKUS                               := dsds qsqs ss tsts
