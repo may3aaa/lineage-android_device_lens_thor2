@@ -31,11 +31,16 @@ TARGET_CPU_ABI2                                 := armeabi
 TARGET_CPU_VARIANT                              := generic
 TARGET_CPU_VARIANT_RUNTIME                      := cortex-a53
 
+# 64-bit kernel with 32-bit userspace
+TARGET_KERNEL_ARCH                              := arm64
 TARGET_USES_64_BIT_BINDER                       := true
 
 # Bootloader
 TARGET_BOOTLOADER_BOARD_NAME                    := k65v1_64_ago_g36_a32k64_k510
+TARGET_BOARD_PLATFORM                           := mt6765
 TARGET_NO_BOOTLOADER                            := true
+BOARD_HAS_MTK_HARDWARE                          := true
+BOARD_USES_RECOVERY_AS_BOOT                     := true
 
 # Boot Image
 BOARD_BOOT_HEADER_VERSION                       := 4 
@@ -113,10 +118,6 @@ TARGET_COPY_OUT_VENDOR                          := vendor
 BOARD_USES_METADATA_PARTITION                   := true
 
 -include vendor/lineage/config/BoardConfigReservedSize.mk
-
-# Platform
-TARGET_BOARD_PLATFORM                           := mt6765
-BOARD_HAS_MTK_HARDWARE                          := true
 
 # Properties
 #TARGET_ODM_PROP += $(DEVICE_PATH)/properties/odm.prop
