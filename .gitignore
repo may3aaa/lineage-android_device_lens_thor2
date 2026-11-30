@@ -1,5 +1,3 @@
 # Folder with files directly from dump with no changes
 default/    
-BoardConfig.mk1
-BoardConfig.mk2
 prebuilt/modules
