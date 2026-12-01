@@ -1402,7 +1402,7 @@ vendor/lib/modules/mdp_drv_mt6765.ko
 vendor/lib/modules/mtk_gpufreq_mt6765.ko
 
 # OEM application for handling outer (sub) LCD display
-system_ext/app/ls_app_subdisplay/ls_app_subdisplay.apk;PRESIGNED 
+#system_ext/app/ls_app_subdisplay/ls_app_subdisplay.apk;PRESIGNED 
 
 # OEM application for FM radio
-system_ext/app/ls_fmradio/ls_fmradio.apk;PRESIGNED
+#system_ext/app/ls_fmradio/ls_fmradio.apk;PRESIGNED
