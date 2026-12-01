@@ -31,10 +31,20 @@ PRODUCT_PACKAGES += \
 
 # API levels
 PRODUCT_SHIPPING_API_LEVEL  := 34
-PRODUCT_EXTRA_VNDK_VERSIONS := 34
+
+# Boot 
+PRODUCT_PACKAGES += \
+    android.hardware.boot@1.2-impl \
+    android.hardware.boot@1.0-service \
+    android.hardware.boot@1.2-impl.recovery \
+    android.hardware.gatekeeper@1.0-service
 
 PRODUCT_PACKAGES += \
-    android.hardware.boot@1.2-impl.recovery 
+    otapreopt_script \
+    cppreopts.sh \
+    update_engine \
+    update_verifier \
+    update_engine_sideload 
 
 # Display
 PRODUCT_PACKAGES += \
@@ -109,8 +119,8 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/vendor-ramdisk/first_stage_ramdisk/fstab.mt6765:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.mt6765 \
     $(LOCAL_PATH)/vendor-ramdisk/init.recovery.mt6765.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.mt6765.rc
 
-# PRODUCT_COPY_FILES += \
-#     $(LOCAL_PATH)/rootdir/etc/fstab.mt6765:$(TARGET_COPY_OUT_RAMDISK)/fstab.mt6765
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/etc/fstab.mt6765:$(TARGET_COPY_OUT_RAMDISK)/fstab.mt6765
 
 # PRODUCT_COPY_FILES += \
 #     $(LOCAL_PATH)/rootdir/etc/fstab.mt6765:$(TARGET_VENDOR_RAMDISK_OUT)/first_stage_ramdisk/fstab.mt6765
