@@ -8,16 +8,15 @@ DEVICE_PATH := device/lens/thor2
 BUILD_BROKEN_DUP_RULES := true
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
 
-# fix (.load)
-BOARD_VENDOR_RAMDISK_DIR := $(DEVICE_PATH)/vendor-ramdisk
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES += \
-    $(wildcard $(DEVICE_PATH)/vendor-ramdisk/lib/modules/*.ko)
+BOARD_VENDOR_RAMDISK_FSTAB := $(DEVICE_PATH)/vendor-ramdisk/first_stage_ramdisk/fstab.mt6765
+KERNEL_MODULE_DIR := $(DEVICE_PATH)/prebuilt/modules
+KERNEL_MODULES := $(wildcard $(KERNEL_MODULE_DIR)/*.ko)
+KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_MODULE_DIR)/modules.load))
 
 # A/B
 AB_OTA_UPDATER := true
 AB_OTA_PARTITIONS += \
     boot \
-    dtbo \
     product \
     system \
     system_ext \
@@ -40,12 +39,14 @@ TARGET_BOOTLOADER_BOARD_NAME                    := k65v1_64_ago_g36_a32k64_k510
 TARGET_BOARD_PLATFORM                           := mt6765
 TARGET_NO_BOOTLOADER                            := true
 BOARD_HAS_MTK_HARDWARE                          := true
+BOARD_USES_GENERIC_KERNEL_IMAGE                 := true
+BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT    := true
 
 # Boot Image
 BOARD_BOOT_HEADER_VERSION                       := 4 
 BOARD_RAMDISK_USE_LZ4                           := true
 BOARD_KERNEL_SEPARATED_DTBO                     := true
-
+ 
 BOARD_KERNEL_IMAGE_NAME                         := Image
 BOARD_VNDK_VERSION                              := current
 
@@ -54,8 +55,6 @@ BOARD_KERNEL_BASE                               := 0x40078000
 BOARD_KERNEL_TAGS_OFFSET                        := 0x07808000
 BOARD_RAMDISK_OFFSET                            := 0x11a88000
 BOARD_DTB_OFFSET                                := 0x07808000
-
-BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT    := true
 
 BOARD_KERNEL_CMDLINE                            := bootopt=64S3,32N2,64N2 printk.devkmsg=on androidboot.selinux=permissive panic=5
 
@@ -126,17 +125,18 @@ TARGET_SYSTEM_EXT_PROP                          += $(DEVICE_PATH)/properties/sys
 TARGET_VENDOR_PROP                              += $(DEVICE_PATH)/properties/vendor.prop
 
 # Recovery
-TARGET_RECOVERY_FSTAB                           := $(DEVICE_PATH)/rootdir/etc/fstab.mt6765
+TARGET_RECOVERY_FSTAB                           := $(DEVICE_PATH)/rootdir/etc/recovery.fstab
 TARGET_RECOVERY_PIXEL_FORMAT                    := BGRA_8888
 
 #SEPolicy
 include device/mediatek/sepolicy_vndr/SEPolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS                      += $(DEVICE_PATH)/sepolicy/vendor
-BOARD_SEPOLICY_VERS                             := 31.0
+#BOARD_SEPOLICY_VERS                             := 31.0
 
 # Verified Boot
 BOARD_AVB_ENABLE := false
 BOARD_BUILD_DISABLED_VBMETAIMAGE := true
+# PLATFORM_SECURITY_PATCH := 2099-12-31
 # BOARD_AVB_ENABLE                                := true
 # BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS                += --flags 3
 # BOARD_AVB_VENDOR_BOOT_KEY_PATH                  := external/avb/test/data/testkey_rsa4096.pem
