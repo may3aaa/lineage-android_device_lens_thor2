@@ -125,13 +125,13 @@ TARGET_SYSTEM_EXT_PROP                          += $(DEVICE_PATH)/properties/sys
 TARGET_VENDOR_PROP                              += $(DEVICE_PATH)/properties/vendor.prop
 
 # Recovery
-TARGET_RECOVERY_FSTAB                           := $(DEVICE_PATH)/rootdir/etc/recovery.fstab
+TARGET_RECOVERY_FSTAB                           := $(DEVICE_PATH)/rootdir/etc/fstab.mt6765 # will not boot to recovery if set to recovery.fstab
 TARGET_RECOVERY_PIXEL_FORMAT                    := BGRA_8888
 
 #SEPolicy
 include device/mediatek/sepolicy_vndr/SEPolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS                      += $(DEVICE_PATH)/sepolicy/vendor
-BOARD_SEPOLICY_VERS                             := 31.0
+#BOARD_SEPOLICY_VERS                             := 31.0
 
 # Verified Boot
 BOARD_AVB_ENABLE := false
