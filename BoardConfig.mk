@@ -15,7 +15,7 @@ KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_MODULE_DIR)/modules.load))
 
 # A/B
 AB_OTA_UPDATER := true
-AB_OTA_PARTITIONS += product system system_ext vendor
+AB_OTA_PARTITIONS += product system system_ext vendor #vendor_boot
 
 # Architecture
 TARGET_ARCH                                     := arm
@@ -35,7 +35,6 @@ TARGET_BOARD_PLATFORM                           := mt6765
 TARGET_NO_BOOTLOADER                            := true
 BOARD_HAS_MTK_HARDWARE                          := true
 BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT    := true
-
 
 # Boot Image
 BOARD_BOOT_HEADER_VERSION                       := 4 
@@ -73,17 +72,16 @@ BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE              := ext4
 TARGET_USERIMAGES_USE_EXT4                      := true
 TARGET_USERIMAGES_USE_F2FS                      := true
 
-# Kernel
+# Kernel - prebuilt
 TARGET_FORCE_PREBUILT_KERNEL                    := true
 
 TARGET_PREBUILT_KERNEL                          := $(DEVICE_PATH)/prebuilt/kernel
 
 TARGET_PREBUILT_DTB                             := $(DEVICE_PATH)/prebuilt/dtb.img
 BOARD_MKBOOTIMG_ARGS                            += --dtb $(TARGET_PREBUILT_DTB)
-BOARD_INCLUDE_DTB_IN_BOOTIMG                    := 
+BOARD_INCLUDE_DTB_IN_BOOTIMG                    := false
 
 BOARD_PREBUILT_DTBOIMAGE                        := $(DEVICE_PATH)/prebuilt/dtbo.img
-BOARD_KERNEL_SEPARATED_DTBO :=
 
 # Partitions
 BOARD_FLASH_BLOCK_SIZE                          := 131072 
@@ -132,6 +130,7 @@ BOARD_VENDOR_SEPOLICY_DIRS                      += $(DEVICE_PATH)/sepolicy/vendo
 BOARD_AVB_ENABLE                                := false
 # BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS                += --flags 3
 BOARD_VNDK_VERSION                              := current
+
 # BOARD_BUILD_DISABLED_VBMETAIMAGE                := true
 
 # # Enable chain partition for system.
