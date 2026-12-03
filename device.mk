@@ -34,8 +34,8 @@ PRODUCT_SHIPPING_API_LEVEL  := 34
 
 # Boot 
 PRODUCT_PACKAGES += \
-    android.hardware.boot@1.2-impl \
     android.hardware.boot@1.0-service \
+    android.hardware.boot@1.2-service \
     android.hardware.boot@1.2-impl.recovery \
     android.hardware.gatekeeper@1.0-service
 
@@ -54,6 +54,13 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.fastboot@1.1-impl-mock \
     fastbootd
+
+# First stage console
+PRODUCT_PACKAGES += \
+    linker.recovery \
+    shell_and_utilities_recovery \
+
+PRODUCT_PACKAGES += adbd.recovery
 
 # Health
 PRODUCT_PACKAGES += \

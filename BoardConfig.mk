@@ -15,12 +15,7 @@ KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_MODULE_DIR)/modules.load))
 
 # A/B
 AB_OTA_UPDATER := true
-AB_OTA_PARTITIONS += \
-    boot \
-    product \
-    system \
-    system_ext \
-    vendor 
+AB_OTA_PARTITIONS += product system system_ext vendor
 
 # Architecture
 TARGET_ARCH                                     := arm
@@ -39,14 +34,14 @@ TARGET_BOOTLOADER_BOARD_NAME                    := k65v1_64_ago_g36_a32k64_k510
 TARGET_BOARD_PLATFORM                           := mt6765
 TARGET_NO_BOOTLOADER                            := true
 BOARD_HAS_MTK_HARDWARE                          := true
-BOARD_USES_GENERIC_KERNEL_IMAGE                 := true
 BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT    := true
+
 
 # Boot Image
 BOARD_BOOT_HEADER_VERSION                       := 4 
 BOARD_RAMDISK_USE_LZ4                           := true
 BOARD_KERNEL_SEPARATED_DTBO                     := true
- 
+
 BOARD_KERNEL_IMAGE_NAME                         := Image
 BOARD_VNDK_VERSION                              := current
 
@@ -81,14 +76,14 @@ TARGET_USERIMAGES_USE_F2FS                      := true
 # Kernel
 TARGET_FORCE_PREBUILT_KERNEL                    := true
 
-ifeq ($(TARGET_FORCE_PREBUILT_KERNEL),true)
 TARGET_PREBUILT_KERNEL                          := $(DEVICE_PATH)/prebuilt/kernel
-TARGET_PREBUILT_DTB                             := $(DEVICE_PATH)/prebuilt/dtb.img
 
+TARGET_PREBUILT_DTB                             := $(DEVICE_PATH)/prebuilt/dtb.img
 BOARD_MKBOOTIMG_ARGS                            += --dtb $(TARGET_PREBUILT_DTB)
+BOARD_INCLUDE_DTB_IN_BOOTIMG                    := 
 
 BOARD_PREBUILT_DTBOIMAGE                        := $(DEVICE_PATH)/prebuilt/dtbo.img
-endif
+BOARD_KERNEL_SEPARATED_DTBO :=
 
 # Partitions
 BOARD_FLASH_BLOCK_SIZE                          := 131072 
@@ -134,12 +129,34 @@ BOARD_VENDOR_SEPOLICY_DIRS                      += $(DEVICE_PATH)/sepolicy/vendo
 #BOARD_SEPOLICY_VERS                             := 31.0
 
 # Verified Boot
-BOARD_AVB_ENABLE := false
-BOARD_BUILD_DISABLED_VBMETAIMAGE := true
+BOARD_AVB_ENABLE                                := false
+# BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS                += --flags 3
+BOARD_VNDK_VERSION                              := current
+# BOARD_BUILD_DISABLED_VBMETAIMAGE                := true
+
+# # Enable chain partition for system.
+# BOARD_AVB_VBMETA_SYSTEM := system system_ext product
+# BOARD_AVB_VBMETA_SYSTEM_KEY_PATH := external/avb/test/data/testkey_rsa4096.pem
+# BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := SHA256_RSA2048
+# BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := 0
+# BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
+
+# # Enable chain partition for vendor.
+# BOARD_AVB_VBMETA_VENDOR := vendor
+# BOARD_AVB_VBMETA_VENDOR_KEY_PATH := external/avb/test/data/testkey_rsa4096.pem
+# BOARD_AVB_VBMETA_VENDOR_ALGORITHM := SHA256_RSA2048
+# BOARD_AVB_VBMETA_VENDOR_ROLLBACK_INDEX := 0
+# BOARD_AVB_VBMETA_VENDOR_ROLLBACK_INDEX_LOCATION := 4
+
+# # Enable chained vbmeta for boot images
+# BOARD_AVB_BOOT_KEY_PATH := external/avb/test/data/testkey_rsa4096.pem
+# BOARD_AVB_BOOT_ALGORITHM := SHA256_RSA2048
+# BOARD_AVB_BOOT_ROLLBACK_INDEX := 0
+# BOARD_AVB_BOOT_ROLLBACK_INDEX_LOCATION := 3
 # PLATFORM_SECURITY_PATCH := 2099-12-31
 # BOARD_AVB_ENABLE                                := true
-# BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS                += --flags 3
-# BOARD_AVB_VENDOR_BOOT_KEY_PATH                  := external/avb/test/data/testkey_rsa4096.pem
+ 
+ # BOARD_AVB_VENDOR_BOOT_KEY_PATH                  := external/avb/test/data/testkey_rsa4096.pem
 # BOARD_AVB_VENDOR_BOOT_ALGORITHM                 := SHA256_RSA4096
 # BOARD_AVB_VENDOR_BOOT_ROLLBACK_INDEX            := 1
 # BOARD_AVB_VENDOR_BOOT_ROLLBACK_INDEX_LOCATION   := 1
@@ -154,6 +171,7 @@ ODM_MANIFEST_TSTS_FILES                         := $(DEVICE_PATH)/odm_vintf/mani
 DEVICE_MANIFEST_FILE                            += $(DEVICE_PATH)/manifest.xml
 DEVICE_MATRIX_FILE                              += $(DEVICE_PATH)/compatibility_matrix.xml
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE      := $(DEVICE_PATH)/framework_compatibility_matrix.xml
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE      += hardware/mediatek/vintf/mediatek_framework_compatibility_matrix.xml
 
 # Inherit the proprietary files
 include vendor/lens/thor2/BoardConfigVendor.mk
