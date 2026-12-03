@@ -61,7 +61,7 @@ PRODUCT_PACKAGES += \
     shell_and_utilities_recovery \
 
 PRODUCT_PACKAGES += adbd.recovery
-
+PRODUCT_EXTRA_VNDK_VERSIONS := 31
 # Health
 PRODUCT_PACKAGES += \
     android.hardware.health@2.1-impl \
