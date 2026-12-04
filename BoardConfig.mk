@@ -5,17 +5,20 @@
 
 DEVICE_PATH := device/lens/thor2
 
-BUILD_BROKEN_DUP_RULES := true
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
 
 BOARD_VENDOR_RAMDISK_FSTAB := $(DEVICE_PATH)/vendor-ramdisk/first_stage_ramdisk/fstab.mt6765
-KERNEL_MODULE_DIR := $(DEVICE_PATH)/prebuilt/modules
-KERNEL_MODULES := $(wildcard $(KERNEL_MODULE_DIR)/*.ko)
-KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_MODULE_DIR)/modules.load))
+# KERNEL_MODULE_DIR := $(DEVICE_PATH)/prebuilt/modules
+# KERNEL_MODULES := $(wildcard $(KERNEL_MODULE_DIR)/*.ko)
+# KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_MODULE_DIR)/modules.load))
 
 # A/B
 AB_OTA_UPDATER := true
-AB_OTA_PARTITIONS += product system system_ext vendor #vendor_boot
+AB_OTA_PARTITIONS += \
+    product \
+    system \
+    system_ext \
+    vendor #vendor_boot
 
 # Architecture
 TARGET_ARCH                                     := arm
@@ -35,6 +38,7 @@ TARGET_BOARD_PLATFORM                           := mt6765
 TARGET_NO_BOOTLOADER                            := true
 BOARD_HAS_MTK_HARDWARE                          := true
 BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT    := true
+BOARD_EXCLUDE_KERNEL_FROM_RECOVERY_IMAGE        := true
 
 # Boot Image
 BOARD_BOOT_HEADER_VERSION                       := 4 
@@ -75,13 +79,16 @@ TARGET_USERIMAGES_USE_F2FS                      := true
 # Kernel - prebuilt
 TARGET_FORCE_PREBUILT_KERNEL                    := true
 
+ifeq ($(TARGET_FORCE_PREBUILT_KERNEL),true)
 TARGET_PREBUILT_KERNEL                          := $(DEVICE_PATH)/prebuilt/kernel
 
 TARGET_PREBUILT_DTB                             := $(DEVICE_PATH)/prebuilt/dtb.img
 BOARD_MKBOOTIMG_ARGS                            += --dtb $(TARGET_PREBUILT_DTB)
-BOARD_INCLUDE_DTB_IN_BOOTIMG                    := false
+BOARD_INCLUDE_DTB_IN_BOOTIMG                    := 
 
 BOARD_PREBUILT_DTBOIMAGE                        := $(DEVICE_PATH)/prebuilt/dtbo.img
+BOARD_KERNEL_SEPARATED_DTBO                     := 
+endif
 
 # Partitions
 BOARD_FLASH_BLOCK_SIZE                          := 131072 
@@ -169,8 +176,9 @@ ODM_MANIFEST_TSTS_FILES                         := $(DEVICE_PATH)/odm_vintf/mani
 
 DEVICE_MANIFEST_FILE                            += $(DEVICE_PATH)/manifest.xml
 DEVICE_MATRIX_FILE                              += $(DEVICE_PATH)/compatibility_matrix.xml
-DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE      := $(DEVICE_PATH)/framework_compatibility_matrix.xml
-DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE      += hardware/mediatek/vintf/mediatek_framework_compatibility_matrix.xml
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE      += \
+    $(DEVICE_PATH)/framework_compatibility_matrix.xml \
+    hardware/mediatek/vintf/mediatek_framework_compatibility_matrix.xml
 
 # Inherit the proprietary files
 include vendor/lens/thor2/BoardConfigVendor.mk
