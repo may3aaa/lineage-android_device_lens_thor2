@@ -1,3 +1,4 @@
 # Folder with files directly from dump with no changes
 default/    
 prebuilt/modules
+setup-makefiles.sh
