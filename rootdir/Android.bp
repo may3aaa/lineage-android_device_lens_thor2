@@ -10,6 +10,13 @@ sh_binary {
     vendor: true,
 }
 
+prebuilt_etc {
+    name: "init.debuglog.rc",
+    src: "etc/init.debuglog.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
 // Init configuration files
 prebuilt_etc {
     name: "factory_init.connectivity.common.rc",

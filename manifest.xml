@@ -368,7 +368,7 @@
         </interface>
         <fqname>@1.6::IMms/default</fqname>
     </hal>
-    <hal format="hidl">
+    <!-- <hal format="hidl">
         <name>vendor.mediatek.hardware.mtkpower</name>
         <transport>hwbinder</transport>
         <version>1.2</version>
@@ -382,7 +382,7 @@
         </interface>
         <fqname>@1.2::IMtkPerf/default</fqname>
         <fqname>@1.2::IMtkPower/default</fqname>
-    </hal>
+    </hal> -->
     <hal format="hidl">
         <name>vendor.mediatek.hardware.mtkradioex</name>
         <transport>hwbinder</transport>

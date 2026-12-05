@@ -5,6 +5,7 @@
 
 DEVICE_PATH := device/lens/thor2
 
+BUILD_BROKEN_DUP_RULES := true
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
 
 BOARD_VENDOR_RAMDISK_FSTAB := $(DEVICE_PATH)/vendor-ramdisk/first_stage_ramdisk/fstab.mt6765
@@ -96,7 +97,7 @@ BOARD_BOOTIMAGE_PARTITION_SIZE                  := 33554432
 BOARD_DTBOIMG_PARTITION_SIZE                    := 8388608
 BOARD_METADATA_PARTITION_SIZE                   := 33554432 
 BOARD_USERDATAIMAGE_PARTITION_SIZE              := 25540132864
-BOARD_VENDORIMAGE_PARTITION_SIZE                := 249446400
+BOARD_VENDORIMAGE_PARTITION_SIZE                := 314572800
 BOARD_VENDOR_BOOTIMAGE_PARTITION_SIZE           := 67108864
 
 BOARD_SUPER_PARTITION_SIZE                      := 4831838208 
@@ -131,7 +132,7 @@ TARGET_RECOVERY_PIXEL_FORMAT                    := BGRA_8888
 #SEPolicy
 include device/mediatek/sepolicy_vndr/SEPolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS                      += $(DEVICE_PATH)/sepolicy/vendor
-#BOARD_SEPOLICY_VERS                             := 31.0
+BOARD_SEPOLICY_VERS                             := 31.0
 
 # Verified Boot
 BOARD_AVB_ENABLE                                := false

@@ -1,0 +1,16 @@
+on early-init
+    write /metadata/stage_01_early_init 1
+on init
+    write /metadata/stage_02_init 1
+on early-fs
+    write /metadata/stage_03_early_fs 1
+on fs
+    write /metadata/stage_04_fs 1
+on post-fs
+    write /metadata/stage_05_post_fs 1
+on late-fs
+    write /metadata/stage_06_late_fs 1
+on post-fs-data
+    write /metadata/stage_07_post_fs_data 1
+on boot
+    write /metadata/stage_08_boot 1
