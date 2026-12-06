@@ -437,6 +437,7 @@
             <name>IPictureQuality</name>
             <instance>default</instance>
         </interface>
+        <fqname>@2.14::IPictureQuality/default</fqname>
         <fqname>@2.15::IPictureQuality/default</fqname>
     </hal>
     <hal format="hidl">
