@@ -46,7 +46,6 @@ PRODUCT_EXTRA_VNDK_VERSIONS := 31 32
 
 # Boot 
 PRODUCT_PACKAGES += \
-    android.hardware.boot@1.2-service \
     android.hardware.boot@1.2-impl.recovery \
     android.hardware.gatekeeper@1.0-service
 
@@ -63,8 +62,11 @@ PRODUCT_PACKAGES += \
     update_engine_sideload 
 
 # Display
-PRODUCT_PACKAGES += \
-    android.hardware.graphics.composer@2.1-service 
+# PRODUCT_PACKAGES += \
+#     android.hardware.graphics.composer@2.1-resources.so \
+#     android.hardware.graphics.composer@2.1.so \
+#     android.hardware.graphics.mapper@4.0.so \
+#     android.hardware.graphics.allocator
 
 # fastbootd
 PRODUCT_PACKAGES += \
@@ -112,7 +114,7 @@ PRODUCT_PACKAGES += \
     vendor.mediatek.hardware.mtkpower@1.2-service.stub \
     android.hardware.light-V1-ndk.vendor \
     android.hardware.vibrator-V2-ndk.vendor \
-    android.hardware.memtrack@1.0.vendor
+    android.hardware.memtrack@1.0.vendor 
 
 # Overlays
 PRODUCT_ENFORCE_RRO_TARGETS := *
@@ -154,28 +156,18 @@ PRODUCT_PACKAGES += \
     multi_init.rc 
 
 # <---- VNDKs ---->
-# vndk-core (v31)
-PRODUCT_COPY_FILES += \
-    prebuilts/vndk/v31/arm/arch-arm-armv7-a-neon/shared/vndk-core/libcrypto.so:$(TARGET_COPY_OUT_VENDOR)/lib/libcrypto-v31.so \
-    prebuilts/vndk/v31/arm/arch-arm-armv7-a-neon/shared/vndk-core/libcurl.so:$(TARGET_COPY_OUT_VENDOR)/lib/libcurl.so \
-    prebuilts/vndk/v31/arm/arch-arm-armv7-a-neon/shared/vndk-core/libssl.so:$(TARGET_COPY_OUT_VENDOR)/lib/libssl.so 
-
 # vndk-sp (v30)
 PRODUCT_COPY_FILES += \
-    prebuilts/vndk/v30/arm/arch-arm-armv7-a-neon/shared/vndk-sp/libutils.so:$(TARGET_COPY_OUT_VENDOR)/lib/libutils-v30.so 
+    prebuilts/vndk/v30/arm/arch-arm-armv7-a-neon/shared/vndk-sp/libbacktrace.so:$(TARGET_COPY_OUT_VENDOR)/lib/libbacktrace.so 
 
-# vndk-sp (v31)
+# vndk-core (v31)
 PRODUCT_COPY_FILES += \
-    prebuilts/vndk/v30/arm/arch-arm-armv7-a-neon/shared/vndk-sp/libutils.so:$(TARGET_COPY_OUT_VENDOR)/lib/libutils-v30.so \
-    prebuilts/vndk/v31/arm/arch-arm-armv7-a-neon/shared/vndk-sp/libunwindstack.so:$(TARGET_COPY_OUT_VENDOR)/lib/libunwindstack.so \
-    prebuilts/vndk/v31/arm/arch-arm-armv7-a-neon/shared/vndk-sp/libutilscallstack.so:$(TARGET_COPY_OUT_VENDOR)/lib/libutilscallstack.so \
-    prebuilts/vndk/v31/arm/arch-arm-armv7-a-neon/shared/vndk-sp/libbacktrace.so:$(TARGET_COPY_OUT_VENDOR)/lib/libbacktrace-v31.so 
+    prebuilts/vndk/v31/arm/arch-arm-armv7-a-neon/shared/vndk-core/android.hardware.gnss-V1-ndk_platform.so:$(TARGET_COPY_OUT_VENDOR)/lib/android.hardware.gnss-V1-ndk.so 
 
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/vendor-ramdisk/lib/modules,$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/modules) \
     $(LOCAL_PATH)/vendor-ramdisk/first_stage_ramdisk/fstab.mt6765:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.mt6765 \
     $(LOCAL_PATH)/vendor-ramdisk/init.recovery.mt6765.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.mt6765.rc 
-
 
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
     ro.adb.secure=0 \

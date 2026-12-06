@@ -153,7 +153,6 @@ vendor/lib/vendor.mediatek.hardware.bluetooth.audio@2.2.so
 # Boot
 vendor/lib/hw/android.hardware.boot@1.0-impl-1.2-mtkimpl.so
 vendor/bin/hw/android.hardware.gatekeeper@1.0-service
-vendor/bin/hw/android.hardware.graphics.composer@2.1-service
 
 # Camera
 vendor/bin/hw/camerahalserver
@@ -336,6 +335,9 @@ vendor/bin/hw/android.hardware.graphics.allocator@4.0-service-mediatek
 vendor/bin/hw/vendor.mediatek.hardware.mms@1.6-service
 vendor/bin/hw/vendor.mediatek.hardware.pq@2.2-service
 vendor/etc/init/android.hardware.graphics.allocator@4.0-service-mediatek.rc
+vendor/bin/hw/android.hardware.graphics.composer@2.1-service
+vendor/lib/android.hardware.graphics.composer@2.1-resources.so
+vendor/lib/android.hardware.graphics.composer@2.1.so
 vendor/etc/init/vendor.mediatek.hardware.mms@1.6-service.rc
 vendor/etc/init/vendor.mediatek.hardware.pq@2.2-service.rc
 vendor/lib/egl/libEGL_mtk.so
@@ -390,8 +392,6 @@ vendor/lib/vendor.mediatek.hardware.pq@2.6.so
 vendor/lib/vendor.mediatek.hardware.pq@2.7.so
 vendor/lib/vendor.mediatek.hardware.pq@2.8.so
 vendor/lib/vendor.mediatek.hardware.pq@2.9.so
-vendor/lib/android.hardware.graphics.composer@2.1-resources.so
-vendor/lib/android.hardware.graphics.composer@2.1.so
 
 # DRM
 vendor/bin/hw/android.hardware.drm@1.4-service-lazy.clearkey
@@ -447,7 +447,6 @@ vendor/lib/hw/kmsetkey.trustkernel.so
 vendor/lib/hw/vendor.mediatek.hardware.keymaster_attestation@1.1-impl.so
 vendor/lib/vendor.mediatek.hardware.keymaster_attestation@1.0.so
 vendor/lib/vendor.mediatek.hardware.keymaster_attestation@1.1.so
-vendor/lib/hw/android.hardware.graphics.mapper@4.0-impl-mediatek.so
 vendor/lib/libkeymaster_portable.so
 vendor/lib/libkeymaster_messages.so
 vendor/lib/libkeymaster41.so
@@ -626,9 +625,9 @@ vendor/bin/hw/merged_hal_service
 vendor/bin/hw/vendor.hnlens.hardware.presentation-service
 vendor/bin/hw/vendor.mediatek.hardware.aee@1.1-service
 vendor/bin/AgentTest
-vendor/bin/aee_aedv
-vendor/bin/aee_dumpstatev
-vendor/bin/aeev
+#vendor/bin/aee_aedv
+#vendor/bin/aee_dumpstatev
+#vendor/bin/aeev
 vendor/bin/atcid
 vendor/bin/audiocmdservice_atci
 vendor/bin/autobt
@@ -783,7 +782,7 @@ vendor/etc/audio_param_lgu/VolumeGainMap_AudioParam.xml
 vendor/etc/audio_param_lgu/VolumeGainMap_ParamUnitDesc.xml
 vendor/etc/audio_param_lgu/Volume_AudioParam.xml
 vendor/etc/audio_param_lgu/Volume_ParamUnitDesc.xml
-vendor/etc/init/aee_aedv.rc
+#vendor/etc/init/aee_aedv.rc
 vendor/etc/init/atcid.rc
 vendor/etc/init/audiocmdservice_atci.rc
 vendor/etc/init/bootperf.rc
@@ -1643,6 +1642,18 @@ vendor/lib/hw/android.hardware.sensors@2.X-subhal-mediatek.so
 # /system/lib blobs (extracted from system_ext/apex/com.android.vndk.v31.apex)
 system/lib/libkeymaster_messages.so:vendor/lib/libkeymaster_messages-v31.so
 system/lib/android.hardware.memtrack@1.0.so:vendor/lib/android.hardware.memtrack@1.0.so
+
+# /system/lib blobs (extracted from system_ext/apex/com.android.vndk.v31.apex)
+system/lib/libunwindstack.so:vendor/lib/libunwindstack.so
+system/lib/libutilscallstack.so:vendor/lib/libutilscallstack.so
+system/lib/libgatekeeper.so:vendor/lib/libgatekeeper.so
+system/lib/libssl.so:vendor/lib/libssl.so
+system/lib/libui.so:vendor/lib/libui.so
+system/lib/libcrypto.so:vendor/lib/libcrypto.so
+system/lib/libcurl.so:vendor/lib/libcurl.so
+system/lib/android.hardware.memtrack@1.0.so:vendor/lib/android.hardware.memtrack@1.0.so
+system/lib/android.frameworks.sensorservice-V1-ndk.so:vendor/lib/android.frameworks.sensorservice-V1-ndk.so
+system/lib/android.frameworks.stats-V2-ndk.so:vendor/lib/android.frameworks.stats-V2-ndk.so
 
 # OEM application for handling outer (sub) LCD display
 #system_ext/app/ls_app_subdisplay/ls_app_subdisplay.apk;PRESIGNED 

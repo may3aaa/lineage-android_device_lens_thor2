@@ -23,3 +23,10 @@ PRODUCT_GMS_CLIENTID_BASE   := android-alt
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="sys_thor2-user 14 UP1A.231005.007 RY07260901S release-keys" \
     BuildFingerprint=lens/alt_thor2/thor2:14/UP1A.231005.007/RY07260901S:user/release-keys
+
+PRODUCT_PACKAGES := $(filter-out \
+    libreference-ril \
+    libril \
+    librilutils \
+    libaudiopreprocessing, \
+    $(PRODUCT_PACKAGES))

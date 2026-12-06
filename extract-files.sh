@@ -60,31 +60,15 @@ fi
 
 function blob_fixup() {
     case "${1}" in
-        vendor/lib/libkeymaster4.so)
+        vendor/bin/hw/merged_hal_service)
             [ "$2" = "" ] && return 0
-            "${PATCHELF}" --replace-needed "libkeymaster_messages.so" "libkeymaster_messages-v31.so" "${2}"
-            ;;
-        vendor/lib/libssl.so)
-            [ "$2" = "" ] && return 0
-            "${PATCHELF}" --replace-needed "libcrypto.so" "libcrypto-v31.so" "${2}"
-            ;;
-        vendor/bin/hw/vendor.mediatek.hardware.pq@2.2-service)
-            [ "$2" = "" ] && return 0
-            "${PATCHELF}" --replace-needed "libutils.so" "libutils-v30.so" "${2}"
-            ;;
-        vendor/bin/hw/android.hardware.graphics.allocator@4.0-service-mediatek)
-            [ "$2" = "" ] && return 0
-            "${PATCHELF}" --replace-needed "libbacktrace.so" "libbacktrace-v31.so" "${2}"
+            "${PATCHELF}" --replace-needed "android.hardware.gnss-V1-ndk_platform.so" "android.hardware.gnss-V1-ndk.so" "${2}"
             ;;
         vendor/bin/hw/android.hardware.lights-service.mediatek)
             [ "$2" = "" ] && return 0
             "${PATCHELF}" --replace-needed "android.hardware.light-V1-ndk_platform.so" "android.hardware.light-V1-ndk.so" "${2}"
             ;;
         vendor/bin/hw/android.hardware.vibrator-service.mediatek)
-            [ "$2" = "" ] && return 0
-            "${PATCHELF}" --replace-needed "android.hardware.vibrator-V2-ndk_platform.so" "android.hardware.vibrator-V2-ndk.so" "${2}"
-            ;;
-        vendor/bin/hw/android.hardware.gatekeeper@1.0-service.mediatek)
             [ "$2" = "" ] && return 0
             "${PATCHELF}" --replace-needed "android.hardware.vibrator-V2-ndk_platform.so" "android.hardware.vibrator-V2-ndk.so" "${2}"
             ;;

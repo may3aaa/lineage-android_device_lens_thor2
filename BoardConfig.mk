@@ -9,9 +9,6 @@ BUILD_BROKEN_DUP_RULES := true
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
 
 BOARD_VENDOR_RAMDISK_FSTAB := $(DEVICE_PATH)/vendor-ramdisk/first_stage_ramdisk/fstab.mt6765
-# KERNEL_MODULE_DIR := $(DEVICE_PATH)/prebuilt/modules
-# KERNEL_MODULES := $(wildcard $(KERNEL_MODULE_DIR)/*.ko)
-# KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_MODULE_DIR)/modules.load))
 
 # A/B
 AB_OTA_UPDATER := true
@@ -19,7 +16,7 @@ AB_OTA_PARTITIONS += \
     product \
     system \
     system_ext \
-    vendor #vendor_boot
+    vendor 
 
 # Architecture
 TARGET_ARCH                                     := arm
@@ -47,7 +44,6 @@ BOARD_RAMDISK_USE_LZ4                           := true
 BOARD_KERNEL_SEPARATED_DTBO                     := true
 
 BOARD_KERNEL_IMAGE_NAME                         := Image
-BOARD_VNDK_VERSION                              := current
 
 BOARD_KERNEL_PAGESIZE                           := 4096
 BOARD_KERNEL_BASE                               := 0x40078000
@@ -137,7 +133,6 @@ BOARD_SEPOLICY_VERS                             := 31.0
 # Verified Boot
 BOARD_AVB_ENABLE                                := false
 # BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS                += --flags 3
-BOARD_VNDK_VERSION                              := current
 
 # BOARD_BUILD_DISABLED_VBMETAIMAGE                := true
 
@@ -180,6 +175,9 @@ DEVICE_MATRIX_FILE                              += $(DEVICE_PATH)/compatibility_
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE      += \
     $(DEVICE_PATH)/framework_compatibility_matrix.xml \
     hardware/mediatek/vintf/mediatek_framework_compatibility_matrix.xml
+
+# VNDK
+BOARD_VNDK_VERSION                              := current
 
 # Inherit the proprietary files
 include vendor/lens/thor2/BoardConfigVendor.mk
