@@ -42,11 +42,10 @@ PRODUCT_PACKAGES += \
 
 # API levels
 PRODUCT_SHIPPING_API_LEVEL  := 31
-PRODUCT_EXTRA_VNDK_VERSIONS := 31
+PRODUCT_EXTRA_VNDK_VERSIONS := 31 32
 
 # Boot 
 PRODUCT_PACKAGES += \
-    android.hardware.boot@1.0-service \
     android.hardware.boot@1.2-service \
     android.hardware.boot@1.2-impl.recovery \
     android.hardware.gatekeeper@1.0-service
@@ -78,7 +77,6 @@ PRODUCT_PACKAGES += \
     shell_and_utilities_recovery \
 
 PRODUCT_PACKAGES += adbd.recovery
-PRODUCT_EXTRA_VNDK_VERSIONS := 31
 
 # Health
 PRODUCT_PACKAGES += \
@@ -102,12 +100,19 @@ PRODUCT_COPY_FILES += \
 
 # Keymaster 
 PRODUCT_PACKAGES += \
-		android.hardware.keymaster@4.0.vendor:64 \
-		android.hardware.keymaster@4.0.vendor \
-		libkeymaster4support.vendor \
-		libkeymaster4.vendor \
-		libpuresoftkeymasterdevice.vendor \
-		libsoft_attestation_cert.vendor
+	android.hardware.keymaster@4.0.vendor:64 \
+	android.hardware.keymaster@4.0.vendor \
+	libkeymaster4support.vendor \
+	libkeymaster4.vendor \
+	libpuresoftkeymasterdevice.vendor \
+	libsoft_attestation_cert.vendor
+
+# Mediatek common
+PRODUCT_PACKAGES += \
+    vendor.mediatek.hardware.mtkpower@1.2-service.stub \
+    android.hardware.light-V1-ndk.vendor \
+    android.hardware.vibrator-V2-ndk.vendor \
+    android.hardware.memtrack@1.0.vendor
 
 # Overlays
 PRODUCT_ENFORCE_RRO_TARGETS := *
@@ -147,6 +152,24 @@ PRODUCT_PACKAGES += \
     meta_init.rc \
     meta_init.vendor.rc \
     multi_init.rc 
+
+# <---- VNDKs ---->
+# vndk-core (v31)
+PRODUCT_COPY_FILES += \
+    prebuilts/vndk/v31/arm/arch-arm-armv7-a-neon/shared/vndk-core/libcrypto.so:$(TARGET_COPY_OUT_VENDOR)/lib/libcrypto-v31.so \
+    prebuilts/vndk/v31/arm/arch-arm-armv7-a-neon/shared/vndk-core/libcurl.so:$(TARGET_COPY_OUT_VENDOR)/lib/libcurl.so \
+    prebuilts/vndk/v31/arm/arch-arm-armv7-a-neon/shared/vndk-core/libssl.so:$(TARGET_COPY_OUT_VENDOR)/lib/libssl.so 
+
+# vndk-sp (v30)
+PRODUCT_COPY_FILES += \
+    prebuilts/vndk/v30/arm/arch-arm-armv7-a-neon/shared/vndk-sp/libutils.so:$(TARGET_COPY_OUT_VENDOR)/lib/libutils-v30.so 
+
+# vndk-sp (v31)
+PRODUCT_COPY_FILES += \
+    prebuilts/vndk/v30/arm/arch-arm-armv7-a-neon/shared/vndk-sp/libutils.so:$(TARGET_COPY_OUT_VENDOR)/lib/libutils-v30.so \
+    prebuilts/vndk/v31/arm/arch-arm-armv7-a-neon/shared/vndk-sp/libunwindstack.so:$(TARGET_COPY_OUT_VENDOR)/lib/libunwindstack.so \
+    prebuilts/vndk/v31/arm/arch-arm-armv7-a-neon/shared/vndk-sp/libutilscallstack.so:$(TARGET_COPY_OUT_VENDOR)/lib/libutilscallstack.so \
+    prebuilts/vndk/v31/arm/arch-arm-armv7-a-neon/shared/vndk-sp/libbacktrace.so:$(TARGET_COPY_OUT_VENDOR)/lib/libbacktrace-v31.so 
 
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/vendor-ramdisk/lib/modules,$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/modules) \
