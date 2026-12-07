@@ -1532,20 +1532,15 @@ vendor/lib/hw/android.hardware.sensors@2.X-subhal-mediatek.so
 # /system/lib blobs (extracted from system_ext/apex/com.android.vndk.v31.apex)
 system/lib/libui.so:vendor/lib/libui.so
 system/lib/libssl.so:vendor/lib/libssl.so
-system/lib/liblog.so:vendor/lib/liblog.so
 system/lib/libcurl.so:vendor/lib/libcurl.so
 system/lib/libutils.so:vendor/lib/libutils.so
 system/lib/libcutils.so:vendor/lib/libcutils.so
 system/lib/libcrypto.so:vendor/lib/libcrypto.so
 system/lib/libhidlbase.so:vendor/lib/libhidlbase.so
 system/lib/libgatekeeper.so:vendor/lib/libgatekeeper.so
-system/lib/libaudioutils.so:vendor/lib/libaudioutils.so
 system/lib/libunwindstack.so:vendor/lib/libunwindstack.so
 system/lib/libutilscallstack.so:vendor/lib/libutilscallstack.so
 system/lib/libkeymaster_messages.so:vendor/lib/libkeymaster_messages.so
-
-system/lib/libc.so:vendor/lib/libc.so
-system/lib/libc++.so:vendor/lib/libc++.so
 
 system/lib/android.hardware.memtrack@1.0.so:vendor/lib/android.hardware.memtrack@1.0.so
 system/lib/android.frameworks.sensorservice-V1-ndk.so:vendor/lib/android.frameworks.sensorservice-V1-ndk.so

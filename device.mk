@@ -112,11 +112,10 @@ PRODUCT_PACKAGES += \
 # Mediatek common
 PRODUCT_PACKAGES += \
     vendor.mediatek.hardware.mtkpower@1.2-service.stub \
-    vendor.mediatek.hardware.mtkpower@1.0.so \
     android.hardware.light-V1-ndk.vendor \
     android.hardware.vibrator-V2-ndk.vendor \
     android.hardware.memtrack@1.0.vendor 
-    
+
 # Overlays
 PRODUCT_ENFORCE_RRO_TARGETS := *
 
