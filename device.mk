@@ -44,8 +44,15 @@ PRODUCT_PACKAGES += \
 PRODUCT_SHIPPING_API_LEVEL  := 31
 PRODUCT_EXTRA_VNDK_VERSIONS := 31 32
 
+PRODUCT_PACKAGES += \
+    otapreopt_script \
+    cppreopts.sh \
+    update_engine \
+    update_verifier \
+    update_engine_sideload 
 # Boot 
 PRODUCT_PACKAGES += \
+    android.hardware.boot@1.2-service \
     android.hardware.boot@1.2-impl.recovery \
     android.hardware.gatekeeper@1.0-service
 
@@ -53,20 +60,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     com.android.hardware.boot \
     android.hardware.boot-service.default_recovery
-
-PRODUCT_PACKAGES += \
-    otapreopt_script \
-    cppreopts.sh \
-    update_engine \
-    update_verifier \
-    update_engine_sideload 
-
-# Display
-# PRODUCT_PACKAGES += \
-#     android.hardware.graphics.composer@2.1-resources.so \
-#     android.hardware.graphics.composer@2.1.so \
-#     android.hardware.graphics.mapper@4.0.so \
-#     android.hardware.graphics.allocator
 
 # fastbootd
 PRODUCT_PACKAGES += \
@@ -76,9 +69,21 @@ PRODUCT_PACKAGES += \
 # First stage console
 PRODUCT_PACKAGES += \
     linker.recovery \
-    shell_and_utilities_recovery \
+    shell_and_utilities_recovery 
 
 PRODUCT_PACKAGES += adbd.recovery
+
+# Graphics
+PRODUCT_PACKAGES += \
+    android.hardware.graphics.allocator@2.0-service \
+    android.hardware.graphics.allocator@2.0-impl \
+    android.hardware.graphics.composer@2.1-service \
+    android.hardware.graphics.mapper@2.0-impl-2.1 \
+    android.hardware.memtrack@1.0-service \
+    android.hardware.memtrack@1.0-impl \
+    disable_configstore \
+    libdrm \
+    libdrm.vendor
 
 # Health
 PRODUCT_PACKAGES += \
@@ -111,10 +116,23 @@ PRODUCT_PACKAGES += \
 
 # Mediatek common
 PRODUCT_PACKAGES += \
-    vendor.mediatek.hardware.mtkpower@1.2-service.stub \
     android.hardware.light-V1-ndk.vendor \
     android.hardware.vibrator-V2-ndk.vendor \
     android.hardware.memtrack@1.0.vendor 
+
+# USB
+PRODUCT_PACKAGES += \
+    android.hardware.usb@1.0-service 
+
+# Vibrator
+PRODUCT_PACKAGES += \
+    android.hardware.vibrator@1.0-impl \
+    android.hardware.vibrator@1.0-service
+
+# WiFi
+PRODUCT_PACKAGES += \
+    android.hardware.wifi@1.0-service \
+    android.hardware.wifi.supplicant@1.0-service
 
 # Overlays
 PRODUCT_ENFORCE_RRO_TARGETS := *
@@ -157,9 +175,7 @@ PRODUCT_PACKAGES += \
 
 # <---- VNDK prebuilts ---->
 PRODUCT_COPY_FILES += \
-    prebuilts/vndk/v31/arm/arch-arm-armv7-a-neon/shared/vndk-sp/libutils.so:$(TARGET_COPY_OUT_VENDOR)/lib/libutils-v31.so 
-
-PRODUCT_COPY_FILES += \
+    prebuilts/vndk/v31/arm/arch-arm-armv7-a-neon/shared/vndk-sp/libutils.so:$(TARGET_COPY_OUT_VENDOR)/lib/libutils-v31.so \
     prebuilts/vndk/v31/arm/arch-arm-armv7-a-neon/shared/vndk-core/android.hardware.gnss-V1-ndk_platform.so:$(TARGET_COPY_OUT_VENDOR)/lib/android.hardware.gnss-V1-ndk_platform.so \
     prebuilts/vndk/v31/arm/arch-arm-armv7-a-neon/shared/vndk-core/android.hardware.light-V1-ndk_platform.so:$(TARGET_COPY_OUT_VENDOR)/lib/android.hardware.light-V1-ndk_platform.so \
     prebuilts/vndk/v31/arm/arch-arm-armv7-a-neon/shared/vndk-core/android.hardware.vibrator-V2-ndk_platform.so:$(TARGET_COPY_OUT_VENDOR)/lib/android.hardware.vibrator-V2-ndk_platform.so 
