@@ -165,12 +165,12 @@ BOARD_AVB_ENABLE                                := false
 
 # VINTF
 ODM_MANIFEST_SKUS                               := dsds qsqs ss tsts
-ODM_MANIFEST_DSDS_FILES                         := $(DEVICE_PATH)/odm_vintf/manifest_dsds.xml
-ODM_MANIFEST_QSQS_FILES                         := $(DEVICE_PATH)/odm_vintf/manifest_qsqs.xml
-ODM_MANIFEST_SS_FILES                           := $(DEVICE_PATH)/odm_vintf/manifest_ss.xml
-ODM_MANIFEST_TSTS_FILES                         := $(DEVICE_PATH)/odm_vintf/manifest_tsts.xml
+ODM_MANIFEST_DSDS_FILES                         := $(DEVICE_PATH)/vintf/odm/manifest_dsds.xml
+ODM_MANIFEST_QSQS_FILES                         := $(DEVICE_PATH)/vintf/odm/manifest_qsqs.xml
+ODM_MANIFEST_SS_FILES                           := $(DEVICE_PATH)/vintf/odm/manifest_ss.xml
+ODM_MANIFEST_TSTS_FILES                         := $(DEVICE_PATH)/vintf/odm/manifest_tsts.xml
 
-DEVICE_MANIFEST_FILE                            += $(DEVICE_PATH)/manifest.xml
+DEVICE_MANIFEST_FILE                            += $(DEVICE_PATH)/manifest.xml 
 DEVICE_MATRIX_FILE                              += $(DEVICE_PATH)/compatibility_matrix.xml
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE      += \
     $(DEVICE_PATH)/framework_compatibility_matrix.xml \
@@ -178,6 +178,7 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE      += \
 
 # VNDK
 BOARD_VNDK_VERSION                              := current
+PLATFORM_VNDK_VERSION                           := 31
 
 # Inherit the proprietary files
 include vendor/lens/thor2/BoardConfigVendor.mk

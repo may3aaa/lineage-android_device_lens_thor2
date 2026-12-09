@@ -13,16 +13,12 @@ This repository contains an unofficial device tree for Lineage OS 21 for the ALT
 <h2 id="info">Information</h2>
 This is an unofficial device tree for building Lineage OS 21 (Android 14) for the AT-M140. Unfortunately since the source code for the kernel is not publicly available, this build works with a precompiled kernel.
 
-The vendor tree is located at [may3aaa/lineage-android_vendor_lens_thor2](https://github.com/may3aaa/lineage-android_vendor_lens_thor2).
-
-<h2 id="how2build">How to Build</h2>
-
 <h2 id="features">Status Table</h2>
 
 | Aspect            | Working?      |  Notes                                                     |
 | :---------------- | :--------:       | :--------------------------------------------------------  |
 | Recovery          | ✓ Yes        | Lineage Recovery is bootable and functions as normal       |
-| Bootable?         | ✗ No    | Does not boot. Stuck at vendor splash screen.
+| Bootable?         | ✓ Yes    | Boots into Lineage OS. Basically nothing works though.    |
 
 <h2 id="specs">Device Specifications</h2>
 

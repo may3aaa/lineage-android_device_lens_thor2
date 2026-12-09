@@ -60,21 +60,13 @@ fi
 
 function blob_fixup() {
     case "${1}" in
-        vendor/bin/hw/merged_hal_service)
+        vendor/lib/libaalservice.so)
             [ "$2" = "" ] && return 0
-            "${PATCHELF}" --replace-needed "android.hardware.gnss-V1-ndk_platform.so" "android.hardware.gnss-V1-ndk.so" "${2}"
+            "${PATCHELF}" --replace-needed "libutils.so" "libutils-v31.so" "${2}"
             ;;
-        vendor/bin/hw/android.hardware.lights-service.mediatek)
+        vendor/lib/hw/vendor.mediatek.hardware.pq@2.15-impl.so)
             [ "$2" = "" ] && return 0
-            "${PATCHELF}" --replace-needed "android.hardware.light-V1-ndk_platform.so" "android.hardware.light-V1-ndk.so" "${2}"
-            ;;
-        vendor/bin/hw/android.hardware.vibrator-service.mediatek)
-            [ "$2" = "" ] && return 0
-            "${PATCHELF}" --replace-needed "android.hardware.vibrator-V2-ndk_platform.so" "android.hardware.vibrator-V2-ndk.so" "${2}"
-            ;;
-        vendor/lib/hw/android.hardware.gnss-impl-mediatek.so)
-            [ "$2" = "" ] && return 0
-            "${PATCHELF}" --replace-needed "android.hardware.gnss-V1-ndk_platform.so" "android.hardware.gnss-V1-ndk.so" "${2}"
+            "${PATCHELF}" --replace-needed "libutils.so" "libutils-v31.so" "${2}"
             ;;
         *)
             return 1

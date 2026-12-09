@@ -23,28 +23,26 @@
         manifest_target_level_r.xml
         manifest.xml
 -->
-<manifest version="4.0" type="device" target-level="6">
+<manifest version="4.0" type="device" target-level="5">
     <!-- Audio -->
     <hal format="hidl">
         <name>android.hardware.audio</name>
+        <transport>hwbinder</transport>
         <version>7.0</version>
         <interface>
             <name>IDevicesFactory</name>
             <instance>default</instance>
         </interface>
-        <transport arch="32">passthrough</transport>
-        <fqname>@6.0::IDevicesFactory/default</fqname>
         <fqname>@7.0::IDevicesFactory/default</fqname>
     </hal>
     <hal format="hidl">
         <name>android.hardware.audio.effect</name>
+        <transport>hwbinder</transport>
         <version>7.0</version>
         <interface>
             <name>IEffectsFactory</name>
             <instance>default</instance>
         </interface>
-        <transport arch="32">passthrough</transport>
-        <fqname>@6.0::IEffectsFactory/default</fqname>
         <fqname>@7.0::IEffectsFactory/default</fqname>
     </hal>
     <!--  Bluetooth -->
@@ -357,21 +355,6 @@
         </interface>
         <fqname>@1.6::IMms/default</fqname>
     </hal>
-    <!-- <hal format="hidl">
-        <name>vendor.mediatek.hardware.mtkpower</name>
-        <transport>hwbinder</transport>
-        <version>1.2</version>
-        <interface>
-            <name>IMtkPerf</name>
-            <instance>default</instance>
-        </interface>
-        <interface>
-            <name>IMtkPower</name>
-            <instance>default</instance>
-        </interface>
-        <fqname>@1.2::IMtkPerf/default</fqname>
-        <fqname>@1.2::IMtkPower/default</fqname>
-    </hal> -->
     <hal format="hidl">
         <name>vendor.mediatek.hardware.mtkradioex</name>
         <transport>hwbinder</transport>
@@ -421,6 +404,7 @@
     <hal format="hidl">
         <name>vendor.mediatek.hardware.pq</name>
         <transport>hwbinder</transport>
+        <version>2.14</version>
         <version>2.15</version>
         <interface>
             <name>IPictureQuality</name>
@@ -439,4 +423,27 @@
         </interface>
         <fqname>@1.0::IVideoTelephony/default</fqname>
     </hal>
+    <!-- Power -->
+    <hal format="hidl">
+        <name>vendor.mediatek.hardware.mtkpower</name>
+        <transport>hwbinder</transport>
+        <version>1.2</version>
+        <interface>
+            <name>IMtkPerf</name>
+            <instance>default</instance>
+        </interface>
+        <interface>
+            <name>IMtkPower</name>
+            <instance>default</instance>
+        </interface>
+        <fqname>@1.2::IMtkPerf/default</fqname>
+        <fqname>@1.2::IMtkPower/default</fqname>
+    </hal>
+    <!-- Vibrator -->
+    <hal format="aidl">
+        <name>android.hardware.vibrator</name>
+        <version>2</version>
+        <fqname>IVibratorManager/default</fqname>
+    </hal>
+    <kernel target-level="5"/>
 </manifest>
