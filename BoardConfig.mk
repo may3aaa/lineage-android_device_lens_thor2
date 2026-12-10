@@ -5,7 +5,6 @@
 
 DEVICE_PATH := device/lens/thor2
 
-BUILD_BROKEN_DUP_RULES := true
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
 
 BOARD_VENDOR_RAMDISK_FSTAB := $(DEVICE_PATH)/vendor-ramdisk/first_stage_ramdisk/fstab.mt6765
@@ -23,12 +22,11 @@ TARGET_ARCH                                     := arm
 TARGET_ARCH_VARIANT                             := armv7-a-neon
 TARGET_CPU_ABI                                  := armeabi-v7a
 TARGET_CPU_ABI2                                 := armeabi
-TARGET_CPU_VARIANT                              := cortex-a53
+TARGET_CPU_VARIANT                              := generic
 TARGET_CPU_VARIANT_RUNTIME                      := cortex-a53
 
 # 64-bit kernel with 32-bit userspace
 TARGET_KERNEL_ARCH                              := arm64
-TARGET_USES_64_BIT_BINDER                       := true
 
 # Bootloader
 TARGET_BOOTLOADER_BOARD_NAME                    := k65v1_64_ago_g36_a32k64_k510

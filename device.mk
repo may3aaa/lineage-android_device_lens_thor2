@@ -88,16 +88,16 @@ PRODUCT_PACKAGES += \
 
 # Audio policy
 PRODUCT_COPY_FILES += \
+    frameworks/av/services/audiopolicy/config/a2dp_audio_policy_configuration_7_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/a2dp_audio_policy_configuration.xml \
     frameworks/av/services/audiopolicy/config/a2dp_in_audio_policy_configuration_7_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/a2dp_in_audio_policy_configuration.xml \
     frameworks/av/services/audiopolicy/config/bluetooth_audio_policy_configuration_7_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/bluetooth_audio_policy_configuration.xml \
     frameworks/av/services/audiopolicy/config/r_submix_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/r_submix_audio_policy_configuration.xml \
     frameworks/av/services/audiopolicy/config/usb_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/usb_audio_policy_configuration.xml \
-    frameworks/av/services/audiopolicy/config/usb_audio_accessory_only_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/usb_audio_accessory_only_policy_configuration.xml \
     frameworks/av/services/audiopolicy/config/default_volume_tables.xml:$(TARGET_COPY_OUT_VENDOR)/etc/default_volume_tables.xml \
     frameworks/av/services/audiopolicy/config/audio_policy_volumes.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_volumes.xml    
 
 # Bluetooth
-PRODUCT_COPY_FILES += \
+PRODUCT_PACKAGES += \
     audio.bluetooth.default \
     android.hardware.bluetooth.audio-impl \
     android.hardware.bluetooth.audio@2.0-impl \
@@ -152,9 +152,8 @@ PRODUCT_PACKAGES += \
 # First stage console
 PRODUCT_PACKAGES += \
     linker.recovery \
-    shell_and_utilities_recovery 
-
-PRODUCT_PACKAGES += adbd.recovery
+    shell_and_utilities_recovery \
+    adbd.recovery
 
 # GNSS
 PRODUCT_PACKAGES += \
@@ -198,11 +197,13 @@ PRODUCT_PACKAGES += \
 	libkeymaster4support.vendor \
 	libkeymaster4.vendor \
 	libpuresoftkeymasterdevice.vendor \
-	libsoft_attestation_cert.vendor
+	libsoft_attestation_cert.vendor \
+    android.hardware.security.keymint-V1-ndk_platform.vendor
 
 # Light
 PRODUCT_PACKAGES += \
-    android.hardware.light@2.0.vendor
+    android.hardware.light@2.0.vendor \
+    android.hardware.light-V1-ndk_platform.vendor
 
 # Media
 PRODUCT_PACKAGES += \
@@ -215,7 +216,8 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.power@1.0.vendor \
     android.hardware.power@1.1.vendor \
-    android.hardware.power@1.2.vendor 
+    android.hardware.power@1.2.vendor \
+    android.hardware.power-V2-ndk_platform.vendor
 
 # Protocol buffers
 PRODUCT_PACKAGES += \
@@ -244,6 +246,7 @@ PRODUCT_PACKAGES += \
 
 # Sensors
 PRODUCT_PACKAGES += \
+    android.frameworks.sensorservice@1.0.vendor \
     android.hardware.sensors@1.0.vendor \
     android.hardware.sensors@2.0-ScopedWakelock.vendor \
     android.hardware.sensors@2.0.vendor \
@@ -260,6 +263,12 @@ PRODUCT_PACKAGES += \
 
 # VNDK libraries 
 PRODUCT_PACKAGES += \
+    libm.vendor \
+    liblog.vendor \
+    libdl.vendor \
+    libdrm.vendor \
+    libsync.vendor \
+    libc.vendor \
     libui.vendor \
     libssl.vendor \
     libcurl.vendor \
@@ -271,18 +280,19 @@ PRODUCT_PACKAGES += \
     libunwindstack.vendor \
     libutilscallstack.vendor \
     libkeymaster_messages.vendor \
-    libril.vendor \
-    librilutils.vendor \
     libhwbinder.vendor \
     libhidltransport.vendor \
+    libpuresoftkeymasterdevice.vendor \
+    libaudiofoundation.vendor
+    
+PRODUCT_PACKAGES += \
+    libcodec2_hidl@1.0.vendor \
+    libcodec2_hidl@1.1.vendor \
+    libcodec2_hidl@1.2.vendor \
+    libcodec2_vndk.vendor
 
 PRODUCT_PACKAGES += \
-    android.hardware.light-V1-ndk_platform.vendor \
-    android.hardware.vibrator-V2-ndk.vendor \
-    android.hardware.memtrack@1.0.vendor \
-    android.frameworks.sensorservice-V1-ndk.vendor \
-    android.frameworks.stats-V2-ndk.vendor \
-    android.hardware.graphics.common-V4-ndk.vendor
+    android.hardware.memtrack@1.0.vendor 
 
 # USB
 PRODUCT_PACKAGES += \
@@ -297,7 +307,11 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.wifi-service \
     android.hardware.wifi-service-lazy \
-    hostapd
+    android.hardware.wifi.supplicant@1.0.vendor \
+    android.hardware.wifi.supplicant@1.1.vendor \
+    android.hardware.wifi.supplicant@1.2.vendor \
+    android.hardware.wifi.supplicant@1.3.vendor \
+    android.hardware.wifi.supplicant@1.4.vendor
 
 # Overlays
 PRODUCT_ENFORCE_RRO_TARGETS := *

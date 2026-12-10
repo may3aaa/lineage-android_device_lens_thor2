@@ -7,17 +7,15 @@ vendor/lib/libbwc.so
 vendor/lib/libladder.so
 vendor/lib/vendor.mediatek.hardware.audio@6.1.so
 vendor/lib/vendor.mediatek.hardware.audio@7.1.so
-vendor/etc/bluetooth_audio_policy_configuration.xml
 vendor/bin/hw/android.hardware.audio.service.mediatek 
 vendor/etc/init/android.hardware.audio.service.mediatek.rc
+vendor/etc/usb_audio_accessory_only_policy_configuration.xml
 
 # Audio (FX modules) blobs
 vendor/lib/soundfx/libaudiopreprocessing_mtk.so
 vendor/lib/libvibrator.so
 
 # Audio configs
-vendor/etc/a2dp_in_audio_policy_configuration.xml
-vendor/etc/a2dp_audio_policy_configuration.xml
 vendor/etc/bluetooth_offload_audio_policy_configuration.xml
 vendor/etc/audio_device.xml
 vendor/etc/audio_effects.xml
@@ -333,7 +331,6 @@ vendor/bin/hw/android.hardware.graphics.allocator@4.0-service-mediatek
 vendor/bin/hw/vendor.mediatek.hardware.mms@1.6-service
 vendor/bin/hw/vendor.mediatek.hardware.pq@2.2-service
 vendor/etc/init/android.hardware.graphics.allocator@4.0-service-mediatek.rc
-vendor/bin/hw/android.hardware.graphics.composer@2.1-service
 vendor/etc/init/vendor.mediatek.hardware.mms@1.6-service.rc
 vendor/etc/init/vendor.mediatek.hardware.pq@2.2-service.rc
 vendor/lib/hw/gralloc.rogue.so
@@ -430,9 +427,6 @@ vendor/etc/security/cacerts_supl/f336e3d1.0
 # GNSS
 vendor/lib/hw/android.hardware.gnss-impl-mediatek.so
 vendor/lib/hw/android.hardware.gnss@2.1-impl-mediatek.so
-vendor/lib/android.hardware.gnss.measurement_corrections@1.0.so
-vendor/lib/android.hardware.gnss.measurement_corrections@1.1.so
-vendor/lib/android.hardware.gnss.visibility_control@1.0.so
 vendor/bin/mnld
 vendor/bin/mtk_agpsd
 vendor/etc/init/mtk_agpsd_p.rc
@@ -474,12 +468,6 @@ vendor/lib/hw/kmsetkey.trustkernel.so
 vendor/lib/hw/vendor.mediatek.hardware.keymaster_attestation@1.1-impl.so
 vendor/lib/vendor.mediatek.hardware.keymaster_attestation@1.0.so
 vendor/lib/vendor.mediatek.hardware.keymaster_attestation@1.1.so
-vendor/lib/libkeymaster_portable.so
-vendor/lib/libkeymaster_messages.so
-vendor/lib/libkeymaster41.so
-vendor/lib/libkeymaster4support.so
-vendor/lib/libkeymaster4_1support.so
-vendor/lib/libkeymaster4.so
 
 # Light
 vendor/bin/hw/android.hardware.lights-service.mediatek
@@ -526,9 +514,6 @@ vendor/lib/vendor.mediatek.hardware.nvram@1.1.so
 
 # Power
 vendor/lib/hw/vendor.mediatek.hardware.mtkpower@1.2-impl.so
-vendor/lib/vendor.mediatek.hardware.mtkpower@1.0.so
-vendor/lib/vendor.mediatek.hardware.mtkpower@1.1.so
-vendor/lib/vendor.mediatek.hardware.mtkpower@1.2.so
 system_ext/lib/vendor.mediatek.hardware.mtkpower-V1-ndk.so
 vendor/lib/libpower_timer.so
 
@@ -618,7 +603,6 @@ vendor/etc/sensors/hals.conf
 
 # Thermal
 vendor/lib/hw/android.hardware.thermal@2.0-impl.so
-vendor/lib/hw/android.hardware.thermal@1.0-impl.so
 vendor/lib/hw/thermal_hal.so
 vendor/bin/thermal
 vendor/bin/thermal_manager
@@ -639,7 +623,6 @@ vendor/etc/init/android.hardware.usb@1.2-service-mediatekv2.rc
 vendor/etc/vintf/manifest/android.hardware.usb@1.2-service-mediatekv2.xml
 
 # Wi-Fi
-vendor/lib/libwifi-hal.so
 vendor/bin/hw/wpa_supplicant
 vendor/bin/hostapd_cli
 vendor/bin/wlan_assistant
@@ -698,10 +681,8 @@ vendor/bin/rttv
 vendor/bin/stp_dump3
 vendor/bin/tee_check_keybox
 vendor/bin/teed
-
 vendor/bin/wfca
 vendor/etc/.tp/.ht120.mtc
-
 #vendor/etc/init/aee_aedv.rc
 vendor/etc/init/atcid.rc
 vendor/etc/init/audiocmdservice_atci.rc
@@ -710,16 +691,13 @@ vendor/etc/init/chipinfo_init.rc
 vendor/etc/init/dmc_core.rc
 vendor/etc/init/em_hidl_user.rc
 vendor/etc/init/fpsgo.rc
-
 vendor/etc/init/init.bt_drv.rc
 vendor/etc/init/init.connfem.rc
 vendor/etc/init/init.fmradio_drv.rc
 vendor/etc/init/init.fpsgo.rc
 vendor/etc/init/init.gps_drv.rc
-
 vendor/etc/init/init.wfca.rc
 vendor/etc/init/init.wmt_drv.rc
-
 vendor/etc/init/loghidlvendorservice.rc
 vendor/etc/init/md_monitor.rc
 vendor/etc/init/merged_hal_service.rc
@@ -821,7 +799,6 @@ vendor/firmware/soc1_0_ram_bt_1_1_hdr.bin
 vendor/firmware/soc1_0_ram_mcu_1_1_hdr.bin
 vendor/firmware/soc1_0_ram_wifi_1_1_hdr.bin
 vendor/lib/hw/libawinic.audio.effect.skt3.so
-
 vendor/lib/mtkcam/libmtkcam_streaminfo_plugin-p1stt.so
 vendor/lib/gc05a2_mipi_raw_tuning.so
 vendor/lib/gc05a2a_mipi_raw_tuning.so
@@ -1175,7 +1152,7 @@ vendor/lib/hw/android.hardware.graphics.mapper@4.0-impl-mediatek.so
 vendor/lib/hw/android.hardware.sensors@2.X-subhal-mediatek.so
 
 # OEM application for handling outer (sub) LCD display
-#system_ext/app/ls_app_subdisplay/ls_app_subdisplay.apk;PRESIGNED 
+system_ext/app/ls_app_subdisplay/ls_app_subdisplay.apk;PRESIGNED 
 
 # OEM application for FM radio
 #system_ext/app/ls_fmradio/ls_fmradio.apk;PRESIGNED
