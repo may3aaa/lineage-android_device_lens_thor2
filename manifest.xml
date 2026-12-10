@@ -45,6 +45,19 @@
         </interface>
         <fqname>@7.0::IEffectsFactory/default</fqname>
     </hal>
+    <!-- Boot -->
+    <!-- <hal format="hidl">
+        <name>android.hardware.boot</name>
+        <transport>hwbinder</transport>
+        <version>1.2</version>
+        <interface>
+            <name>IBootControl</name>
+            <instance>default</instance>
+        </interface>
+        <fqname>@1.0::IBootControl/default</fqname>
+        <fqname>@1.1::IBootControl/default</fqname>
+        <fqname>@1.2::IBootControl/default</fqname>
+    </hal>  -->
     <!--  Bluetooth -->
     <hal format="hidl">
         <name>android.hardware.bluetooth</name>
@@ -55,20 +68,7 @@
             <instance>default</instance>
         </interface>
         <fqname>@1.1::IBluetoothHci/default</fqname>
-    </hal>
-    <!-- Boot services -->
-    <hal format="hidl">
-        <name>android.hardware.boot</name>
-        <transport>hwbinder</transport>
-        <version>1.1</version>
-        <interface>
-            <name>IBootControl</name>
-            <instance>default</instance>
-        </interface>
-        <fqname>@1.0::IBootControl/default</fqname>
-        <fqname>@1.1::IBootControl/default</fqname>
-        <fqname>@1.2::IBootControl/default</fqname>
-    </hal>    
+    </hal> 
     <!-- Camera -->
     <hal format="hidl">
         <name>android.hardware.camera.provider</name>
@@ -440,10 +440,21 @@
         <fqname>@1.2::IMtkPower/default</fqname>
     </hal>
     <!-- Vibrator -->
-    <hal format="aidl">
+    <!-- <hal format="aidl">
         <name>android.hardware.vibrator</name>
         <version>2</version>
         <fqname>IVibratorManager/default</fqname>
+    </hal> -->
+    <!-- WiFi -->
+    <!-- <hal format="aidl">
+        <name>android.hardware.wifi.supplicant</name>
+        <version>1.4</version>
+        <fqname>ISupplicant/default</fqname>
     </hal>
+    <hal format="aidl">
+        <name>android.hardware.wifi</name>
+        <version>1</version>
+        <fqname>IWifi/default</fqname>
+    </hal> -->
     <kernel target-level="5"/>
 </manifest>
