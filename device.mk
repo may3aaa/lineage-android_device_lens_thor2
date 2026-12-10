@@ -41,8 +41,8 @@ PRODUCT_PACKAGES += \
     otapreopt_script
 
 # API levels
-PRODUCT_SHIPPING_API_LEVEL  := 31
-PRODUCT_EXTRA_VNDK_VERSIONS := 31 32
+PRODUCT_SHIPPING_API_LEVEL  := 30
+PRODUCT_EXTRA_VNDK_VERSIONS := 30 31 32
 
 PRODUCT_PACKAGES += \
     otapreopt_script \
@@ -50,16 +50,99 @@ PRODUCT_PACKAGES += \
     update_engine \
     update_verifier \
     update_engine_sideload 
+
+# Audio
+PRODUCT_PACKAGES += \
+    android.hardware.audio@7.0-impl \
+    android.hardware.audio@6.0.vendor \
+    android.hardware.audio@7.0.vendor \
+    android.hardware.audio.effect@7.0-impl \
+    android.hardware.audio.effect@6.0-impl \
+    android.hardware.audio@7.0-util.vendor \
+    android.hardware.audio.common@5.0.vendor \
+    android.hardware.audio.common@6.0.vendor \
+    android.hardware.audio.common@6.0-util.vendor \
+    android.hardware.audio.common@7.0.vendor \
+    android.hardware.audio.common@7.0-util.vendor \
+    android.hardware.audio.common@7.0-enums.vendor \
+    android.hardware.audio.effect@6.0.vendor \
+    android.hardware.audio.effect@6.0-util.vendor \
+    android.hardware.audio.effect@7.0.vendor \
+    android.hardware.audio.effect@7.0-util.vendor \
+    audio.primary.default \
+    audio.r_submix.default \
+    audio.usb.default \
+    libalsautils \
+    libtinycompress \
+    libaudiopreprocessing \
+    libbundlewrapper \
+    libdownmix \
+    libdynproc \
+    libeffectproxy \
+    libhapticgenerator \
+    libldnhncr \
+    libreverbwrapper \
+    libvisualizer \
+    libclearkeycasplugin \
+    libdrmclearkeyplugin \
+
+# Audio policy
+PRODUCT_COPY_FILES += \
+    frameworks/av/services/audiopolicy/config/a2dp_in_audio_policy_configuration_7_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/a2dp_in_audio_policy_configuration.xml \
+    frameworks/av/services/audiopolicy/config/bluetooth_audio_policy_configuration_7_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/bluetooth_audio_policy_configuration.xml \
+    frameworks/av/services/audiopolicy/config/r_submix_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/r_submix_audio_policy_configuration.xml \
+    frameworks/av/services/audiopolicy/config/usb_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/usb_audio_policy_configuration.xml \
+    frameworks/av/services/audiopolicy/config/usb_audio_accessory_only_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/usb_audio_accessory_only_policy_configuration.xml \
+    frameworks/av/services/audiopolicy/config/default_volume_tables.xml:$(TARGET_COPY_OUT_VENDOR)/etc/default_volume_tables.xml \
+    frameworks/av/services/audiopolicy/config/audio_policy_volumes.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_volumes.xml    
+
+# Bluetooth
+PRODUCT_COPY_FILES += \
+    audio.bluetooth.default \
+    android.hardware.bluetooth.audio-impl \
+    android.hardware.bluetooth.audio@2.0-impl \
+    android.hardware.bluetooth.audio@2.1-impl \
+    android.hardware.bluetooth.audio@2.0.vendor \
+    android.hardware.bluetooth.audio@2.1.vendor \
+    android.hardware.bluetooth@1.0.vendor \
+    android.hardware.bluetooth@1.1.vendor 
+
 # Boot 
 PRODUCT_PACKAGES += \
     android.hardware.boot@1.2-service \
+    android.hardware.boot@1.0.vendor \
+    android.hardware.boot@1.1.vendor \
+    android.hardware.boot@1.2.vendor \
     android.hardware.boot@1.2-impl.recovery \
     android.hardware.gatekeeper@1.0-service
 
-# Boot control 
+# Camera
 PRODUCT_PACKAGES += \
-    com.android.hardware.boot \
-    android.hardware.boot-service.default_recovery
+    android.hardware.camera.common@1.0.vendor \
+    android.hardware.camera.device@1.0.vendor \
+    android.hardware.camera.device@3.2.vendor \
+    android.hardware.camera.device@3.3.vendor \
+    android.hardware.camera.device@3.4.vendor \
+    android.hardware.camera.device@3.5.vendor \
+    android.hardware.camera.device@3.6.vendor \
+    android.hardware.camera.provider@2.4.vendor \
+    android.hardware.camera.provider@2.5.vendor \
+    android.hardware.camera.provider@2.6.vendor \
+
+# CAS
+PRODUCT_PACKAGES += \
+    android.hardware.cas.native@1.0.vendor \
+    android.hardware.cas@1.0.vendor \
+    android.hardware.cas@1.1.vendor \
+    android.hardware.cas@1.2.vendor 
+
+# DRM
+PRODUCT_PACKAGES += \
+    android.hardware.drm@1.0.vendor \
+    android.hardware.drm@1.1.vendor \
+    android.hardware.drm@1.2.vendor \
+    android.hardware.drm@1.3.vendor \
+    android.hardware.drm@1.4.vendor 
 
 # fastbootd
 PRODUCT_PACKAGES += \
@@ -73,17 +156,21 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PACKAGES += adbd.recovery
 
+# GNSS
+PRODUCT_PACKAGES += \
+    android.hardware.gnss@1.0.vendor \
+    android.hardware.gnss@1.1.vendor \
+    android.hardware.gnss@2.0.vendor \
+    android.hardware.gnss@2.1.vendor \
+    android.hardware.gnss-V1-ndk_platform.vendor
+
 # Graphics
 PRODUCT_PACKAGES += \
-    android.hardware.graphics.allocator@2.0-service \
-    android.hardware.graphics.allocator@2.0-impl \
-    android.hardware.graphics.composer@2.1-service \
-    android.hardware.graphics.mapper@2.0-impl-2.1 \
-    android.hardware.memtrack@1.0-service \
-    android.hardware.memtrack@1.0-impl \
-    disable_configstore \
-    libdrm \
-    libdrm.vendor
+    android.hardware.graphics.composer@2.1.vendor \
+    android.hardware.graphics.composer@2.1-resources.vendor \
+    android.hardware.graphics.allocator@2.0.vendor \
+    android.hardware.graphics.mapper@4.0.vendor \
+    gralloc.default 
 
 # Health
 PRODUCT_PACKAGES += \
@@ -93,13 +180,11 @@ PRODUCT_PACKAGES += \
 # Kernel
 PRODUCT_ENABLE_UFFD_GC := false
 
-# Keyboard
+# Keyboard - input device configuration
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/idc/thor2.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/thor2.idc
 
-# PRODUCT_COPY_FILES += 
-#     $(LOCAL_PATH)/configs/keychars/thor2.kcm:$(TARGET_COPY_OUT_VENDOR)/usr/keychars/thor2.kcm
-
+# Keyboard - keyboard layout 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/keylayout/mtk-kpd.kl:$(TARGET_COPY_OUT_SYSTEM)/usr/keylayout/mtk-kpd.kl \
     $(LOCAL_PATH)/configs/keylayout/gpio-keys.kl:$(TARGET_COPY_OUT_SYSTEM)/usr/keylayout/gpio-keys.kl \
@@ -107,32 +192,112 @@ PRODUCT_COPY_FILES += \
 
 # Keymaster 
 PRODUCT_PACKAGES += \
-	android.hardware.keymaster@4.0.vendor:64 \
+    android.hardware.keymaster@4.1.vendor \
 	android.hardware.keymaster@4.0.vendor \
+    android.hardware.keymaster@3.0.vendor \
 	libkeymaster4support.vendor \
 	libkeymaster4.vendor \
 	libpuresoftkeymasterdevice.vendor \
 	libsoft_attestation_cert.vendor
 
-# Mediatek common
+# Light
 PRODUCT_PACKAGES += \
-    android.hardware.light-V1-ndk.vendor \
-    android.hardware.vibrator-V2-ndk.vendor \
-    android.hardware.memtrack@1.0.vendor 
+    android.hardware.light@2.0.vendor
 
-# USB
+# Media
 PRODUCT_PACKAGES += \
-    android.hardware.usb@1.0-service 
+    android.hardware.media.omx@1.0-service \
+    android.hardware.media.c2@1.0.vendor \
+    android.hardware.media.c2@1.1.vendor \
+    android.hardware.media.c2@1.2.vendor 
+
+# Power
+PRODUCT_PACKAGES += \
+    android.hardware.power@1.0.vendor \
+    android.hardware.power@1.1.vendor \
+    android.hardware.power@1.2.vendor 
+
+# Protocol buffers
+PRODUCT_PACKAGES += \
+    libprotobuf-cpp-full-3.9.1-vendorcompat \
+    libprotobuf-cpp-lite-3.9.1-vendorcompat 
+
+# Radio
+PRODUCT_PACKAGES += \
+    android.hardware.radio.config@1.0.vendor \
+    android.hardware.radio.config@1.1.vendor \
+    android.hardware.radio.config@1.2.vendor \
+    android.hardware.radio.config@1.3.vendor \
+    android.hardware.radio@1.0.vendor \
+    android.hardware.radio@1.1.vendor \
+    android.hardware.radio@1.2.vendor \
+    android.hardware.radio@1.3.vendor \
+    android.hardware.radio@1.4.vendor \
+    android.hardware.radio@1.5.vendor \
+    android.hardware.radio@1.6.vendor 
+
+# Secure element
+PRODUCT_PACKAGES += \
+    android.hardware.secure_element@1.0.vendor \
+    android.hardware.secure_element@1.1.vendor \
+    android.hardware.secure_element@1.2.vendor 
+
+# Sensors
+PRODUCT_PACKAGES += \
+    android.hardware.sensors@1.0.vendor \
+    android.hardware.sensors@2.0-ScopedWakelock.vendor \
+    android.hardware.sensors@2.0.vendor \
+    android.hardware.sensors@2.1.vendor
+
+# Thermal
+PRODUCT_PACKAGES += \
+    android.hardware.thermal@1.0.vendor \
+    android.hardware.thermal@2.0.vendor 
 
 # Vibrator
 PRODUCT_PACKAGES += \
-    android.hardware.vibrator@1.0-impl \
-    android.hardware.vibrator@1.0-service
+    android.hardware.vibrator-service.mediatek
 
-# WiFi
+# VNDK libraries 
 PRODUCT_PACKAGES += \
-    android.hardware.wifi@1.0-service \
-    android.hardware.wifi.supplicant@1.0-service
+    libui.vendor \
+    libssl.vendor \
+    libcurl.vendor \
+    libutils.vendor \
+    libcutils.vendor \
+    libcrypto.vendor \
+    libhidlbase.vendor \
+    libgatekeeper.vendor \
+    libunwindstack.vendor \
+    libutilscallstack.vendor \
+    libkeymaster_messages.vendor \
+    libril.vendor \
+    librilutils.vendor \
+    libhwbinder.vendor \
+    libhidltransport.vendor \
+
+PRODUCT_PACKAGES += \
+    android.hardware.light-V1-ndk_platform.vendor \
+    android.hardware.vibrator-V2-ndk.vendor \
+    android.hardware.memtrack@1.0.vendor \
+    android.frameworks.sensorservice-V1-ndk.vendor \
+    android.frameworks.stats-V2-ndk.vendor \
+    android.hardware.graphics.common-V4-ndk.vendor
+
+# USB
+PRODUCT_PACKAGES += \
+    android.hardware.usb@1.0.vendor \
+    android.hardware.usb@1.1.vendor \
+    android.hardware.usb@1.2.vendor \
+    android.hardware.usb@1.3.vendor \
+    android.hardware.usb.gadget@1.0.vendor \
+    android.hardware.usb.gadget@1.1.vendor 
+
+# Wifi
+PRODUCT_PACKAGES += \
+    android.hardware.wifi-service \
+    android.hardware.wifi-service-lazy \
+    hostapd
 
 # Overlays
 PRODUCT_ENFORCE_RRO_TARGETS := *
@@ -173,12 +338,9 @@ PRODUCT_PACKAGES += \
     meta_init.vendor.rc \
     multi_init.rc 
 
-# <---- VNDK prebuilts ---->
+# VNDK prebuilts
 PRODUCT_COPY_FILES += \
-    prebuilts/vndk/v31/arm/arch-arm-armv7-a-neon/shared/vndk-sp/libutils.so:$(TARGET_COPY_OUT_VENDOR)/lib/libutils-v31.so \
-    prebuilts/vndk/v31/arm/arch-arm-armv7-a-neon/shared/vndk-core/android.hardware.gnss-V1-ndk_platform.so:$(TARGET_COPY_OUT_VENDOR)/lib/android.hardware.gnss-V1-ndk_platform.so \
-    prebuilts/vndk/v31/arm/arch-arm-armv7-a-neon/shared/vndk-core/android.hardware.light-V1-ndk_platform.so:$(TARGET_COPY_OUT_VENDOR)/lib/android.hardware.light-V1-ndk_platform.so \
-    prebuilts/vndk/v31/arm/arch-arm-armv7-a-neon/shared/vndk-core/android.hardware.vibrator-V2-ndk_platform.so:$(TARGET_COPY_OUT_VENDOR)/lib/android.hardware.vibrator-V2-ndk_platform.so 
+    prebuilts/vndk/v31/arm/arch-arm-armv7-a-neon/shared/vndk-sp/libutils.so:$(TARGET_COPY_OUT_VENDOR)/lib/libutils-v31.so 
 
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/vendor-ramdisk/lib/modules,$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/modules) \
