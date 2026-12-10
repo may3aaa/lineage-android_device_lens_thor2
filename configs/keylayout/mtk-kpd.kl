@@ -4,47 +4,47 @@
 
 # Lid open/close
 
-key 142     SLEEP           
+key 142     SLEEP           WAKE_DROPPED     
 key 143     WAKEUP          
 
 # Physical navigation buttons
 
-key 580     APP_SWITCH
-key 172     HOME
-key 158     BACK
+key 580     APP_SWITCH      WAKE_DROPPED
+key 172     HOME            WAKE_DROPPED
+key 158     BACK            WAKE_DROPPED
 
 # Proprietary keys
 
-key 59      CONTACTS        # Contacts key
-key 60      MAIL            # Mail key
-key 61      "KEY_VENDOR"    # Star key
-key 212     CAMERA          # Camera key
+key 59      CONTACTS        WAKE_DROPPED        # Contacts key
+key 60      MAIL            WAKE_DROPPED        # Mail key
+key 61      "KEY_VENDOR"    WAKE_DROPPED        # Star key
+key 212     CAMERA          WAKE_DROPPED        # Camera key
 
 
 # D-pad 
 
-key 28      ENTER
-key 103     DPAD_UP
-key 105     DPAD_LEFT
-key 106     DPAD_RIGHT
-key 108     DPAD_DOWN
+key 28      ENTER           WAKE_DROPPED
+key 103     DPAD_UP         WAKE_DROPPED
+key 105     DPAD_LEFT       WAKE_DROPPED
+key 106     DPAD_RIGHT      WAKE_DROPPED
+key 108     DPAD_DOWN       WAKE_DROPPED
 
 # T9 keyboard
 
-key 1       ESCAPE
-key 2       1
-key 3       2
-key 4       3
-key 5       4
-key 6       5
-key 7       6
-key 8       7
-key 9       8
-key 10      9
-key 11      0
+key 1       ESCAPE          WAKE_DROPPED
+key 2       1               WAKE_DROPPED
+key 3       2               WAKE_DROPPED
+key 4       3               WAKE_DROPPED
+key 5       4               WAKE_DROPPED
+key 6       5               WAKE_DROPPED
+key 7       6               WAKE_DROPPED
+key 8       7               WAKE_DROPPED
+key 9       8               WAKE_DROPPED
+key 10      9               WAKE_DROPPED
+key 11      0               WAKE_DROPPED
 
-key 522     STAR
-key 523     POUND
+key 522     STAR            WAKE_DROPPED
+key 523     POUND           WAKE_DROPPED
 
-key 169     CALL            # Call button
-key 14      DEL             # Delete / Cancel (지움 | 취소) button
+key 169     CALL            WAKE_DROPPED        # Call button
+key 14      DEL             WAKE_DROPPED        # Delete / Cancel (지움 | 취소) button

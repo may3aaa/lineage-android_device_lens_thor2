@@ -15,10 +15,16 @@ This is an unofficial device tree for building Lineage OS 21 (Android 14) for th
 
 <h2 id="features">Status Table</h2>
 
-| Aspect            | Working?      |  Notes                                                     |
+| Aspect            | Working?         |  Notes                                                     |
 | :---------------- | :--------:       | :--------------------------------------------------------  |
-| Recovery          | ✓ Yes        | Lineage Recovery is bootable and functions as normal       |
-| Bootable?         | ✓ Yes    | Boots into Lineage OS. Basically nothing works though.    |
+| Recovery          | ✓ Yes            | Lineage Recovery is bootable and functions as normal       |
+| Bootable          | ✓ Yes            | Boots into Lineage OS. Basically nothing works though.     |
+| WiFi              | ✗ No             |     |
+| Bluetooth         | ✗ No             |     |
+| Cellular          | ✗ No             |     |
+| GPS               | ✗ No             |     |
+| Camera            | ✗ No             |   |
+| Seconary Display  | ✗ No             |     |
 
 <h2 id="specs">Device Specifications</h2>
 

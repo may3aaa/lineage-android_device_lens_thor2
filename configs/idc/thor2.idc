@@ -10,6 +10,3 @@ keyboard.builtIN = 1
 
 # Always used in portrait orientation
 keyboard.orientationAware = 0
-
-# Custom character map for the keyboard
-keyboard.characterMap = thor2.kcm
