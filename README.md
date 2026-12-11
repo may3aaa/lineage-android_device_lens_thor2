@@ -26,6 +26,8 @@ This is an unofficial device tree for building Lineage OS 21 (Android 14) for th
 | Camera            | ✗ No             |   |
 | Seconary Display  | ✗ No             |     |
 
+TODO: fix camera, gnns/gps, secondary display, bluetooth, test calls/SMS, allow remapping of hardware buttons
+
 <h2 id="specs">Device Specifications</h2>
 
 | Component                        | Specification                                           |
@@ -42,7 +44,7 @@ This is an unofficial device tree for building Lineage OS 21 (Android 14) for th
 | Display (primary)             | 4.3" (10.92 cm) IPS TFT WVGA, 800 x 480 pixels              |
 | Display (external)            | 1.83" (4.65 cm) IPS TFT WVGA                                |
 | Rear Camera                   | 8 MP                                                        |
-| Front Camera                  | 5 MP, f/2.4                                                      |
+| Front Camera                  | 5 MP, f/2.4                                                 |
 | Sensors                       | Accelerometer, ambient light, pedometer, proximity          |
 | Ports                         | USB Type-C, 3.5 mm headphone jack                           |
 | Protection                    | IP54 dust/splash resistant                                  |
@@ -57,7 +59,6 @@ This is an unofficial device tree for building Lineage OS 21 (Android 14) for th
 
 1. Switch the phone off
 2. Enter recovery by holding the following four buttons at once: <i>volume up</i>, <i>volume down</i>. <i>home</i>, and <i>power/hang up</i> 
- 
 3. Enter fastboot
 4. Disable **vbmeta** by running:
 ```
