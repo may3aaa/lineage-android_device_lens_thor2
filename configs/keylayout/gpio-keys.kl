@@ -3,4 +3,4 @@
 #
 
 key 114     VOLUME_DOWN
-key 62      "KEY_VENDOR"    # Side "SOS" button
+key 62      PROG_RED                        # Side "SOS" button

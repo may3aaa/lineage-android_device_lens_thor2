@@ -4,47 +4,47 @@
 
 # Lid open/close
 
-key 142     SLEEP           WAKE_DROPPED     
+key 142     SLEEP           WAKE     
 key 143     WAKEUP          
 
 # Physical navigation buttons
 
-key 580     APP_SWITCH      WAKE_DROPPED
-key 172     HOME            WAKE_DROPPED
-key 158     BACK            WAKE_DROPPED
+key 580     APP_SWITCH      WAKE
+key 172     HOME            WAKE
+key 158     BACK            WAKE
 
 # Proprietary keys
 
-key 59      CONTACTS        WAKE_DROPPED        # Contacts key
-key 60      MAIL            WAKE_DROPPED        # Mail key
-key 61      "KEY_VENDOR"    WAKE_DROPPED        # Star key
-key 212     CAMERA          WAKE_DROPPED        # Camera key
+key 59      CONTACTS        WAKE                # Contacts key
+key 60      ENVELOPE        WAKE                # Mail key
+key 61      STAR            WAKE                # Star key
+key 212     CAMERA          WAKE                # Camera key
 
 
 # D-pad 
 
-key 28      ENTER           WAKE_DROPPED
-key 103     DPAD_UP         WAKE_DROPPED
-key 105     DPAD_LEFT       WAKE_DROPPED
-key 106     DPAD_RIGHT      WAKE_DROPPED
-key 108     DPAD_DOWN       WAKE_DROPPED
+key 28      ENTER           WAKE
+key 103     DPAD_UP         WAKE
+key 105     DPAD_LEFT       WAKE
+key 106     DPAD_RIGHT      WAKE
+key 108     DPAD_DOWN       WAKE
 
 # T9 keyboard
 
-key 1       ESCAPE          WAKE_DROPPED
-key 2       1               WAKE_DROPPED
-key 3       2               WAKE_DROPPED
-key 4       3               WAKE_DROPPED
-key 5       4               WAKE_DROPPED
-key 6       5               WAKE_DROPPED
-key 7       6               WAKE_DROPPED
-key 8       7               WAKE_DROPPED
-key 9       8               WAKE_DROPPED
-key 10      9               WAKE_DROPPED
-key 11      0               WAKE_DROPPED
+key 1       ESCAPE          WAKE
+key 2       1               WAKE
+key 3       2               WAKE
+key 4       3               WAKE
+key 5       4               WAKE
+key 6       5               WAKE
+key 7       6               WAKE
+key 8       7               WAKE
+key 9       8               WAKE
+key 10      9               WAKE
+key 11      0               WAKE
 
-key 522     STAR            WAKE_DROPPED
-key 523     POUND           WAKE_DROPPED
+key 522     STAR            WAKE
+key 523     POUND           WAKE
 
-key 169     CALL            WAKE_DROPPED        # Call button
-key 14      DEL             WAKE_DROPPED        # Delete / Cancel (지움 | 취소) button
+key 169     CALL            WAKE                # Call button
+key 14      DEL             WAKE                # Delete / Cancel (지움 | 취소) button
