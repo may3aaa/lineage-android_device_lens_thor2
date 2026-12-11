@@ -56,7 +56,22 @@ This is an unofficial device tree for building Lineage OS 21 (Android 14) for th
 <h2 id="flash">How to Flash</h2>
 
 1. Switch the phone off
-2. Enter recovery by holding the following four buttons at once: <i>volume up</i> ( + ), <i>volume down</i> ( - ), <i>home</i> (<svg width="30" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.3em"><path d="M2 11L12 3l10 8h-3v9H5v-9H2z"/></svg>), and <i>power/hang up</i> (<svg width="30" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.3em"><path d="M3 10c3.5-3 14.5-3 18 0l-1.5 2.5-3.5-1V10c-2.5-.5-5.5-.5-8 0v1.5l-3.5 1L3 10z"/><circle cx="12" cy="17.5" r="3.5"/><line x1="12" y1="15.5" x2="12" y2="19.5" /></svg>)
+2. Enter recovery by holding the following four buttons at once: <i>volume up</i> 
+    ( 
+        <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 0 24 24" width="20px" fill="#e3e3e3" style="vertical-align: -0.4em"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg> 
+    ), 
+    <i>volume down</i> 
+    ( 
+        <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 0 24 24" width="20px" fill="#e3e3e3" style="vertical-align: -0.4em"><path d="M0 0h24v24H0V0z" fill="none" /><path d="M19 13H5v-2h14v2z"/></svg> 
+    ), 
+    <i>home</i> 
+    (
+        <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 0 24 24" width="24px" fill="#e3e3e3" style="vertical-align: -0.4em"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M12 5.69l5 4.5V18h-2v-6H9v6H7v-7.81l5-4.5M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/></svg> 
+    ), 
+    and <i>power/hang up</i> 
+    ( 
+        <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 0 24 24" width="20px" fill="#e3e3e3" style="vertical-align: -0.4em"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M18.59 10.52c1.05.51 2.04 1.15 2.96 1.91l-1.07 1.07c-.58-.47-1.21-.89-1.88-1.27v-1.71m-13.2 0v1.7c-.65.37-1.28.79-1.87 1.27l-1.07-1.07c.91-.75 1.9-1.38 2.94-1.9M12 7C7.46 7 3.34 8.78.29 11.67c-.18.18-.29.43-.29.71s.11.53.29.7l2.48 2.48c.18.18.43.29.71.29.27 0 .52-.1.7-.28.79-.73 1.68-1.36 2.66-1.85.33-.16.56-.51.56-.9v-3.1C8.85 9.25 10.4 9 12 9s3.15.25 4.59.73v3.1c0 .4.23.74.56.9.98.49 1.88 1.11 2.67 1.85.18.17.43.28.7.28.28 0 .53-.11.71-.29l2.48-2.48c.18-.18.29-.43.29-.71s-.11-.53-.29-.71C20.66 8.78 16.54 7 12 7z"/></svg> 
+    )
 3. Enter fastboot
 4. Disable **vbmeta** by running:
 ```
