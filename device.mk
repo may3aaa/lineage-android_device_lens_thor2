@@ -18,8 +18,13 @@ PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     hardware/mediatek 
 
-PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
-PRODUCT_USE_DYNAMIC_PARTITIONS := true
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS   := false
+PRODUCT_USE_DYNAMIC_PARTITIONS                  := true
+PRODUCT_ENABLE_UFFD_GC                          := false
+
+# API levels
+PRODUCT_SHIPPING_API_LEVEL                      := 30
+PRODUCT_EXTRA_VNDK_VERSIONS                     := 30 31 32
 
 PRODUCT_PACKAGES += \
     init.debuglog.rc
@@ -39,10 +44,6 @@ AB_OTA_POSTINSTALL_CONFIG += \
 PRODUCT_PACKAGES += \
     checkpoint_gc \
     otapreopt_script
-
-# API levels
-PRODUCT_SHIPPING_API_LEVEL  := 30
-PRODUCT_EXTRA_VNDK_VERSIONS := 30 31 32
 
 PRODUCT_PACKAGES += \
     otapreopt_script \
@@ -160,8 +161,7 @@ PRODUCT_PACKAGES += \
     adbd.recovery
 
 # Gatekeeper
-PRODUCT_PACKAGES += \
-    android.hardware.gatekeeper@1.0-service.software \
+PRODUCT_PACKAGES += android.hardware.gatekeeper@1.0-service.software 
 
 # GNSS
 PRODUCT_PACKAGES += \
@@ -185,12 +185,8 @@ PRODUCT_PACKAGES += \
     android.hardware.health@2.1-impl \
     android.hardware.health@2.1-service
 
-# Kernel
-PRODUCT_ENABLE_UFFD_GC := false
-
 # Keyboard - input device configuration
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/idc/thor2.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/thor2.idc
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/configs/idc/thor2.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/thor2.idc
 
 # Keyboard - keyboard layout 
 PRODUCT_COPY_FILES += \
@@ -211,6 +207,40 @@ PRODUCT_PACKAGES += \
 	libsoft_attestation_cert.vendor \
     android.hardware.security.keymint-V1-ndk_platform.vendor
 
+# Lib packages
+PRODUCT_PACKAGES += \
+    libm.vendor \
+    liblog.vendor \
+    libdl.vendor \
+    libdrm.vendor \
+    libsync.vendor \
+    libc.vendor \
+    libui.vendor \
+    libssl.vendor \
+    libcurl.vendor \
+    libutils.vendor \
+    libcutils.vendor \
+    libcrypto.vendor \
+    libhidlbase.vendor \
+    libgatekeeper.vendor \
+    libunwindstack.vendor \
+    libutilscallstack.vendor \
+    libkeymaster_messages.vendor \
+    libhwbinder.vendor \
+    libhidltransport.vendor \
+    libpuresoftkeymasterdevice.vendor \
+    libaudiofoundation.vendor \
+    libstagefright_softomx_plugin.vendor 
+
+# Libcodec2 packages 
+PRODUCT_PACKAGES += \
+    android.hidl.allocator@1.0.vendor \
+    libcodec2_hidl@1.0.vendor \
+    libcodec2_hidl@1.1.vendor \
+    libcodec2_hidl@1.2.vendor \
+    libcodec2_vndk.vendor \
+    libcodec2_soft_common.vendor 
+
 # Light
 PRODUCT_PACKAGES += \
     android.hardware.light@2.0.vendor \
@@ -222,6 +252,47 @@ PRODUCT_PACKAGES += \
     android.hardware.media.c2@1.0.vendor \
     android.hardware.media.c2@1.1.vendor \
     android.hardware.media.c2@1.2.vendor 
+
+# Memtrack
+PRODUCT_PACKAGES += android.hardware.memtrack@1.0.vendor 
+
+# Permissions
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.bluetooth.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth.xml \
+    frameworks/native/data/etc/android.hardware.bluetooth_le.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth_le.xml \
+    frameworks/native/data/etc/android.hardware.camera.flash-autofocus.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.flash-autofocus.xml \
+    frameworks/native/data/etc/android.hardware.camera.front.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.front.xml \
+    frameworks/native/data/etc/android.hardware.camera.full.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.full.xml \
+    frameworks/native/data/etc/android.hardware.camera.raw.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.raw.xml \
+    frameworks/native/data/etc/android.hardware.fingerprint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.fingerprint.xml \
+    frameworks/native/data/etc/android.hardware.location.gps.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.location.gps.xml \
+    frameworks/native/data/etc/android.hardware.opengles.aep.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.opengles.aep.xml \
+    frameworks/native/data/etc/android.hardware.se.omapi.uicc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.se.omapi.uicc.xml \
+    frameworks/native/data/etc/android.hardware.sensor.accelerometer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.accelerometer.xml \
+    frameworks/native/data/etc/android.hardware.sensor.compass.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.compass.xml \
+    frameworks/native/data/etc/android.hardware.sensor.gyroscope.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.gyroscope.xml \
+    frameworks/native/data/etc/android.hardware.sensor.light.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.light.xml \
+    frameworks/native/data/etc/android.hardware.sensor.proximity.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.proximity.xml \
+    frameworks/native/data/etc/android.hardware.sensor.stepcounter.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.stepcounter.xml \
+    frameworks/native/data/etc/android.hardware.sensor.stepdetector.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.stepdetector.xml \
+    frameworks/native/data/etc/android.hardware.telephony.cdma.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.cdma.xml \
+    frameworks/native/data/etc/android.hardware.telephony.gsm.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.gsm.xml \
+    frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml \
+    frameworks/native/data/etc/android.hardware.touchscreen.multitouch.jazzhand.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.touchscreen.multitouch.jazzhand.xml \
+    frameworks/native/data/etc/android.hardware.usb.accessory.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.accessory.xml \
+    frameworks/native/data/etc/android.hardware.usb.host.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.host.xml \
+    frameworks/native/data/etc/android.hardware.vulkan.compute-0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.compute-0.xml \
+    frameworks/native/data/etc/android.hardware.vulkan.level-1.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.level-1.xml \
+    frameworks/native/data/etc/android.hardware.vulkan.version-1_1.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.version-1_1.xml \
+    frameworks/native/data/etc/android.hardware.wifi.direct.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.direct.xml \
+    frameworks/native/data/etc/android.hardware.wifi.passpoint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.passpoint.xml \
+    frameworks/native/data/etc/android.hardware.wifi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.xml \
+    frameworks/native/data/etc/android.software.device_id_attestation.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.device_id_attestation.xml \
+    frameworks/native/data/etc/android.software.ipsec_tunnel_migration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.ipsec_tunnel_migration.xml \
+    frameworks/native/data/etc/android.software.ipsec_tunnels.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.ipsec_tunnels.xml \
+    frameworks/native/data/etc/android.software.midi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.midi.xml \
+    frameworks/native/data/etc/android.software.verified_boot.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.verified_boot.xml \
+    frameworks/native/data/etc/android.software.vulkan.deqp.level-2020-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.vulkan.deqp.level.xml
 
 # Power
 PRODUCT_PACKAGES += \
@@ -273,44 +344,7 @@ PRODUCT_PACKAGES += \
     android.hardware.thermal@2.0.vendor 
 
 # Vibrator
-PRODUCT_PACKAGES += \
-    android.hardware.vibrator-service.mediatek
-
-# Misc.
-PRODUCT_PACKAGES += \
-    libm.vendor \
-    liblog.vendor \
-    libdl.vendor \
-    libdrm.vendor \
-    libsync.vendor \
-    libc.vendor \
-    libui.vendor \
-    libssl.vendor \
-    libcurl.vendor \
-    libutils.vendor \
-    libcutils.vendor \
-    libcrypto.vendor \
-    libhidlbase.vendor \
-    libgatekeeper.vendor \
-    libunwindstack.vendor \
-    libutilscallstack.vendor \
-    libkeymaster_messages.vendor \
-    libhwbinder.vendor \
-    libhidltransport.vendor \
-    libpuresoftkeymasterdevice.vendor \
-    libaudiofoundation.vendor \
-    libstagefright_softomx_plugin.vendor 
-    
-PRODUCT_PACKAGES += \
-    android.hidl.allocator@1.0.vendor \
-    libcodec2_hidl@1.0.vendor \
-    libcodec2_hidl@1.1.vendor \
-    libcodec2_hidl@1.2.vendor \
-    libcodec2_vndk.vendor \
-    libcodec2_soft_common.vendor 
-
-PRODUCT_PACKAGES += \
-    android.hardware.memtrack@1.0.vendor 
+PRODUCT_PACKAGES += android.hardware.vibrator-service.mediatek
 
 # USB
 PRODUCT_PACKAGES += \
@@ -341,8 +375,7 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 PRODUCT_CHARACTERISTICS := default
 
 # Rootdir
-PRODUCT_PACKAGES += \
-    init.insmod.sh 
+PRODUCT_PACKAGES += init.insmod.sh 
 
 PRODUCT_PACKAGES += \
     fstab.mt6765 \
@@ -371,8 +404,7 @@ PRODUCT_PACKAGES += \
     multi_init.rc 
 
 # VNDK prebuilts
-PRODUCT_COPY_FILES += \
-    prebuilts/vndk/v31/arm/arch-arm-armv7-a-neon/shared/vndk-sp/libutils.so:$(TARGET_COPY_OUT_VENDOR)/lib/libutils-v31.so 
+PRODUCT_COPY_FILES += prebuilts/vndk/v31/arm/arch-arm-armv7-a-neon/shared/vndk-sp/libutils.so:$(TARGET_COPY_OUT_VENDOR)/lib/libutils-v31.so 
 
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/vendor-ramdisk/lib/modules,$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/modules) \
