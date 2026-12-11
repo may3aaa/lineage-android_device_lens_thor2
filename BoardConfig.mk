@@ -12,10 +12,13 @@ BOARD_VENDOR_RAMDISK_FSTAB := $(DEVICE_PATH)/vendor-ramdisk/first_stage_ramdisk/
 # A/B
 AB_OTA_UPDATER := true
 AB_OTA_PARTITIONS += \
+    boot \
+    dtbo \
     product \
     system \
     system_ext \
-    vendor 
+    vendor \
+    vendor_boot
 
 # Architecture
 TARGET_ARCH                                     := arm
@@ -125,6 +128,8 @@ TARGET_RECOVERY_PIXEL_FORMAT                    := BGRA_8888
 
 #SEPolicy
 include device/mediatek/sepolicy_vndr/SEPolicy.mk
+include device/lineage/sepolicy/libion/sepolicy.mk
+
 BOARD_VENDOR_SEPOLICY_DIRS                      += $(DEVICE_PATH)/sepolicy/vendor
 BOARD_SEPOLICY_VERS                             := 31.0
 
@@ -168,10 +173,10 @@ ODM_MANIFEST_QSQS_FILES                         := $(DEVICE_PATH)/vintf/odm/mani
 ODM_MANIFEST_SS_FILES                           := $(DEVICE_PATH)/vintf/odm/manifest_ss.xml
 ODM_MANIFEST_TSTS_FILES                         := $(DEVICE_PATH)/vintf/odm/manifest_tsts.xml
 
-DEVICE_MANIFEST_FILE                            += $(DEVICE_PATH)/manifest.xml 
-DEVICE_MATRIX_FILE                              += $(DEVICE_PATH)/compatibility_matrix.xml
+DEVICE_MANIFEST_FILE                            += $(DEVICE_PATH)/vintf/manifest.xml 
+DEVICE_MATRIX_FILE                              += $(DEVICE_PATH)/vintf/compatibility_matrix.xml
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE      += \
-    $(DEVICE_PATH)/framework_compatibility_matrix.xml \
+    $(DEVICE_PATH)/vintf/framework_compatibility_matrix.xml \
     hardware/mediatek/vintf/mediatek_framework_compatibility_matrix.xml
 
 # VNDK
