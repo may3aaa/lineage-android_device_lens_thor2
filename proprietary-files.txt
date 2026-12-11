@@ -10,6 +10,16 @@ vendor/lib/vendor.mediatek.hardware.audio@7.1.so
 vendor/bin/hw/android.hardware.audio.service.mediatek 
 vendor/etc/init/android.hardware.audio.service.mediatek.rc
 vendor/etc/usb_audio_accessory_only_policy_configuration.xml
+vendor/lib/libaudio_param_parser-vnd.so
+vendor/lib/libaudiocompensationfilter_vendor.so
+vendor/lib/libaudiocompensationfilterc.so
+vendor/lib/libaudiocomponentengine_vendor.so
+vendor/lib/libaudiocomponentenginec.so
+vendor/lib/libaudiocustparam_vendor.so
+vendor/lib/libaudiodcrflt_vendor.so
+vendor/lib/libaudiofmtconv.so
+vendor/lib/libaudioloudc.so
+vendor/lib/libaudioprimarydevicehalifclient.so
 
 # Audio (FX modules) blobs
 vendor/lib/soundfx/libaudiopreprocessing_mtk.so
@@ -626,19 +636,23 @@ vendor/etc/init/android.hardware.usb@1.2-service-mediatekv2.rc
 vendor/etc/vintf/manifest/android.hardware.usb@1.2-service-mediatekv2.xml
 
 # Wi-Fi
-vendor/bin/hw/wpa_supplicant
-vendor/bin/hostapd_cli
 vendor/bin/wlan_assistant
 vendor/bin/wmt_launcher
 vendor/bin/wmt_loader
-vendor/bin/wpa_cli
 vendor/etc/init/init.wlan_drv.rc
 vendor/etc/init/wlan_assistant.rc
+vendor/lib/libwifi-hal.so:vendor/lib/libwifi-hal-mtk.so
+vendor/lib/libwifitest.so
+vendor/lib/libwpfa.so
+vendor/lib/meta_wifi_data.so
+vendor/firmware/soc1_0_ram_wifi_1_1_hdr.bin
+vendor/firmware/WIFI_RAM_CODE_soc1_0_1_1.bin
+vendor/etc/init/android.hardware.wifi.supplicant-service.rc
 
 # Wi-Fi configs
-vendor/etc/wifi/p2p_supplicant_overlay.conf
-vendor/etc/wifi/wpa_supplicant.conf
-vendor/etc/wifi/wpa_supplicant_overlay.conf
+#vendor/etc/wifi/p2p_supplicant_overlay.conf
+#vendor/etc/wifi/wpa_supplicant.conf
+#vendor/etc/wifi/wpa_supplicant_overlay.conf
 
 # Miscellaneous
 vendor/app/t6/data/E62563B4905C52822EADA8E32E5180D6/6B6579626F785F6372797074
@@ -783,7 +797,6 @@ vendor/etc/virtual-spn-conf-by-efspn.xml
 vendor/etc/virtual-spn-conf-by-imsi.xml
 vendor/etc/wfd_source_capability.csv
 vendor/firmware/BT_FW.cfg
-vendor/firmware/WIFI_RAM_CODE_soc1_0_1_1.bin
 vendor/firmware/WMT_SOC.cfg
 vendor/firmware/aw87xxx_acf.bin
 vendor/firmware/awinic_params.bin
@@ -798,7 +811,6 @@ vendor/firmware/rgx.sh
 vendor/firmware/soc1_0_patch_mcu_1_1_hdr.bin
 vendor/firmware/soc1_0_ram_bt_1_1_hdr.bin
 vendor/firmware/soc1_0_ram_mcu_1_1_hdr.bin
-vendor/firmware/soc1_0_ram_wifi_1_1_hdr.bin
 vendor/lib/hw/libawinic.audio.effect.skt3.so
 vendor/lib/mtkcam/libmtkcam_streaminfo_plugin-p1stt.so
 vendor/lib/gc05a2_mipi_raw_tuning.so
@@ -823,16 +835,6 @@ vendor/lib/libapusys_edma.so
 vendor/lib/libasn1c_core.so
 vendor/lib/libasn1c_mapi.so
 vendor/lib/libasn1c_mdmi.so
-vendor/lib/libaudio_param_parser-vnd.so
-vendor/lib/libaudiocompensationfilter_vendor.so
-vendor/lib/libaudiocompensationfilterc.so
-vendor/lib/libaudiocomponentengine_vendor.so
-vendor/lib/libaudiocomponentenginec.so
-vendor/lib/libaudiocustparam_vendor.so
-vendor/lib/libaudiodcrflt_vendor.so
-vendor/lib/libaudiofmtconv.so
-vendor/lib/libaudioloudc.so
-vendor/lib/libaudioprimarydevicehalifclient.so
 vendor/lib/libaurisysdemo.so
 vendor/lib/libbessound_hd_mtk_vendor.so
 vendor/lib/libblisrc32_vendor.so
@@ -927,10 +929,6 @@ vendor/lib/libvp8dec_sa.ca7.so
 vendor/lib/libvp9dec_sa.ca7.so
 vendor/lib/libvpu5.so
 vendor/lib/libvt_custom.so
-vendor/lib/libwifitest.so
-vendor/lib/libwpa_client.so
-vendor/lib/libwpfa.so
-vendor/lib/meta_wifi_data.so
 vendor/lib/vendor.mediatek.hardware.aee@1.0.so
 vendor/lib/vendor.mediatek.hardware.aee@1.1.so
 vendor/lib/vendor.mediatek.hardware.apmonitor@2.0.so

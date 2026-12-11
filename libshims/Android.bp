@@ -1,0 +1,14 @@
+cc_library_shared {
+    name: "libshim_mnld",
+    whole_static_libs: [
+        "android.hardware.sensors@1.0-convert",
+    ],
+    shared_libs: [
+        "android.hardware.sensors@1.0",
+        "libhardware",
+        "libhidlbase",
+        "libutils",
+        "libcutils",
+    ],
+    vendor: true,
+}
