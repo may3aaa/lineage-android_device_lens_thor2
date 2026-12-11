@@ -69,6 +69,10 @@ function blob_fixup() {
             [ "$2" = "" ] && return 0
             "${PATCHELF}" --replace-needed "libutils.so" "libutils-v31.so" "${2}"
             ;;
+        vendor/lib/libaalservice.so)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --add-needed "libshim_mnld.so" "${2}"
+            ;;
         *)
             return 1
             ;;

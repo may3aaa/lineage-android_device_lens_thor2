@@ -18,10 +18,10 @@ This is an unofficial device tree for building Lineage OS 21 (Android 14) for th
 | Aspect            | Working?         |  Notes                                                     |
 | :---------------- | :--------:       | :--------------------------------------------------------  |
 | Recovery          | ✓ Yes            | Lineage Recovery is bootable and functions as normal       |
-| Bootable          | ✓ Yes            | Boots into Lineage OS. Basically nothing works though.     |
-| WiFi              | ✗ No             |     |
-| Bluetooth         | ✗ No             |     |
-| Cellular          | ✗ No             |     |
+| Bootable          | ✓ Yes            | Boots into OS                                              |
+| WiFi              | ✓ Yes            |                                                            |
+| Bluetooth         | ✗ No             |    |
+| Cellular          | ✗ No             |    Recognizes SIM card but crashes on calls/SMS attempts  |
 | GPS               | ✗ No             |     |
 | Camera            | ✗ No             |   |
 | Seconary Display  | ✗ No             |     |

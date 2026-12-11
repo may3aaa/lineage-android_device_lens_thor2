@@ -182,6 +182,15 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE      += \
 BOARD_VNDK_VERSION                              := current
 PLATFORM_VNDK_VERSION                           := 31
 
+# WiFi
+WPA_SUPPLICANT_VERSION                          := VER_0_8_X
+BOARD_WPA_SUPPLICANT_DRIVER                     := NL80211
+BOARD_HOSTAPD_DRIVER                            := NL80211
+WIFI_DRIVER_STATE_CTRL_PARAM                    := "/dev/wmtWifi"
+WIFI_DRIVER_STATE_ON                            := "1"
+WIFI_DRIVER_STATE_OFF                           := "0"
+WPA_SUPPLICANT_USE_AIDL                         := true
+
 PROUCT_SYSTEM_DEFAULT_PROPERTIES += \
     ro.adb.secure=0 \
     ro.debuggable=1 \

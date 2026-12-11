@@ -326,6 +326,10 @@ PRODUCT_PACKAGES += \
     android.hardware.sensors@2.1.vendor \
     libsensorndkbridge
 
+# Shims
+PRODUCT_PACKAGES += \
+    libshim_mnld
+
 # Thermal
 PRODUCT_PACKAGES += \
     android.hardware.thermal@1.0.vendor \
@@ -350,7 +354,15 @@ PRODUCT_PACKAGES += \
     android.hardware.wifi.supplicant@1.1.vendor \
     android.hardware.wifi.supplicant@1.2.vendor \
     android.hardware.wifi.supplicant@1.3.vendor \
-    android.hardware.wifi.supplicant@1.4.vendor
+    android.hardware.wifi.supplicant@1.4.vendor \
+    libwifi-hal-wrapper-32 \
+    wpa_supplicant \
+    hostapd
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/wifi/p2p_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/p2p_supplicant_overlay.conf \
+    $(LOCAL_PATH)/wifi/wpa_supplicant.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant.conf \
+    $(LOCAL_PATH)/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf
 
 # Overlays
 PRODUCT_ENFORCE_RRO_TARGETS := *
