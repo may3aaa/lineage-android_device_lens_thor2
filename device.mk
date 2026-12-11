@@ -7,24 +7,7 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
 
 # A/B
-PRODUCT_PACKAGES += \
-    update_engine \
-    update_engine_sideload \
-    update_verifier
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
-
-# Soong namespaces
-PRODUCT_SOONG_NAMESPACES += \
-    $(LOCAL_PATH) \
-    hardware/mediatek 
-
-PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS   := false
-PRODUCT_USE_DYNAMIC_PARTITIONS                  := true
-PRODUCT_ENABLE_UFFD_GC                          := false
-
-# API levels
-PRODUCT_SHIPPING_API_LEVEL                      := 30
-PRODUCT_EXTRA_VNDK_VERSIONS                     := 30 31 32
 
 PRODUCT_PACKAGES += \
     init.debuglog.rc
@@ -43,14 +26,23 @@ AB_OTA_POSTINSTALL_CONFIG += \
 
 PRODUCT_PACKAGES += \
     checkpoint_gc \
-    otapreopt_script
-
-PRODUCT_PACKAGES += \
-    otapreopt_script \
     cppreopts.sh \
     update_engine \
     update_verifier \
     update_engine_sideload 
+
+# Soong namespaces
+PRODUCT_SOONG_NAMESPACES += \
+    $(LOCAL_PATH) \
+    hardware/mediatek 
+
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS   := false
+PRODUCT_USE_DYNAMIC_PARTITIONS                  := true
+PRODUCT_ENABLE_UFFD_GC                          := false
+
+# API levels
+PRODUCT_SHIPPING_API_LEVEL                      := 30
+PRODUCT_EXTRA_VNDK_VERSIONS                     := 30 31 32
 
 # Audio
 PRODUCT_PACKAGES += \
@@ -141,6 +133,11 @@ PRODUCT_PACKAGES += \
     android.hardware.cas@1.2.vendor \
     libavservices_minijail_vendor
 
+# Cgroup
+PRODUCT_COPY_FILES += \
+    system/core/libprocessgroup/profiles/cgroups_30.json:$(TARGET_COPY_OUT_VENDOR)/etc/cgroups.json \
+    $(LOCAL_PATH)/configs/task_profiles.json:$(TARGET_COPY_OUT_VENDOR)/etc/task_profiles.json
+
 # DRM
 PRODUCT_PACKAGES += \
     android.hardware.drm@1.0.vendor \
@@ -228,7 +225,6 @@ PRODUCT_PACKAGES += \
     libkeymaster_messages.vendor \
     libhwbinder.vendor \
     libhidltransport.vendor \
-    libpuresoftkeymasterdevice.vendor \
     libaudiofoundation.vendor \
     libstagefright_softomx_plugin.vendor 
 
@@ -357,7 +353,6 @@ PRODUCT_PACKAGES += \
 
 # Wifi
 PRODUCT_PACKAGES += \
-    android.hardware.wifi-service \
     android.hardware.wifi-service-lazy \
     android.hardware.wifi.supplicant@1.0.vendor \
     android.hardware.wifi.supplicant@1.1.vendor \
@@ -367,9 +362,6 @@ PRODUCT_PACKAGES += \
 
 # Overlays
 PRODUCT_ENFORCE_RRO_TARGETS := *
-
-# Partitions
-PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
 # Product characteristics
 PRODUCT_CHARACTERISTICS := default
