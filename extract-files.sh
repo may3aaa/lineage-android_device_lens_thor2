@@ -64,7 +64,8 @@ function blob_fixup() {
             [ "$2" = "" ] && return 0
             "${PATCHELF}" --replace-needed "libutils.so" "libutils-v31.so" "${2}"
             ;;
-        vendor/lib/hw/vendor.mediatek.hardware.pq@2.15-impl.so)
+        vendor/lib/hw/vendor.mediatek.hardware.pq@2.15-impl.so |\
+        vendor/lib/hw/android.hardware.thermal@2.0-impl.so)
             [ "$2" = "" ] && return 0
             "${PATCHELF}" --replace-needed "libutils.so" "libutils-v31.so" "${2}"
             ;;
