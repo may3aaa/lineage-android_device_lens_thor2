@@ -4,8 +4,8 @@
 #### Table of Contents
 - [Information](#info)
 - [Features](#features)
-- [How to Build](#how2build)
 - [Device Specifications](#specs)
+- [How to Flash](#flash)
 - [Copyright](#Copyright)
 
 This repository contains an unofficial device tree for Lineage OS 21 for the ALT MIVE Style Folder 2 (AT-M140; codenamed _"thor2"_). 
@@ -52,6 +52,31 @@ This is an unofficial device tree for building Lineage OS 21 (Android 14) for th
 | Bluetooth                     | 5.4                                                         |
 | SIM slot                      | Nano SIM (4FF)                                              |
 | Input                         | Touchscreen (primary display only), T9 keyboard             |
+
+<h2 id="flash">How to Flash</h2>
+
+1. Switch the phone off
+2. Enter recovery by holding the following four buttons at once: <i>volume up</i> ( + ), <i>volume down</i> ( - ), <i>home</i> (<svg width="30" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.3em"><path d="M2 11L12 3l10 8h-3v9H5v-9H2z"/></svg>), and <i>power/hang up</i> (<svg width="30" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.3em"><path d="M3 10c3.5-3 14.5-3 18 0l-1.5 2.5-3.5-1V10c-2.5-.5-5.5-.5-8 0v1.5l-3.5 1L3 10z"/><circle cx="12" cy="17.5" r="3.5"/><line x1="12" y1="15.5" x2="12" y2="19.5" /></svg>)
+3. Enter fastboot
+4. Disable **vbmeta** by running:
+```
+fastboot flash --disable-verity --disable verification --slot all vbmeta vbmeta.img
+fastboot flash --disable-verity --disable verification --slot all vbmeta_system vbmeta_system.img
+fastboot flash --disable-verity --disable verification --slot all vbmeta_vendor vbmeta_vendor.img
+```
+5. Flash **boot.img** and **vendor_boot.img** (which contains recovery):
+```
+fastboot flash boot boot.img
+fastboot flash vendor_boot vendor_boot.img
+```
+6. Reboot into recovery by running:
+```
+fastboot reboot recovery
+```
+7. In recovery, format the `/data` partition via navigating to `Factory reset` and then pressing `Format data/factory reset`
+8. Then navgiate to `Apply update` and press `Apply from ADB`
+9. In your terminal, flash the zip via `adb -d sideload /path/to/zip`
+10. Reboot the device
 
 <h2 id="Copyright">Copyright</h2>
 
