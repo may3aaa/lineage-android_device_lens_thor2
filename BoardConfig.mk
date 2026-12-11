@@ -128,7 +128,6 @@ TARGET_RECOVERY_PIXEL_FORMAT                    := BGRA_8888
 
 #SEPolicy
 include device/mediatek/sepolicy_vndr/SEPolicy.mk
-include device/lineage/sepolicy/libion/sepolicy.mk
 
 BOARD_VENDOR_SEPOLICY_DIRS                      += $(DEVICE_PATH)/sepolicy/vendor
 BOARD_SEPOLICY_VERS                             := 31.0
