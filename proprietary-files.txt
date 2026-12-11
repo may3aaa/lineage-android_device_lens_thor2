@@ -398,10 +398,11 @@ vendor/lib/mediadrm/libwvdrmengine.so
 vendor/lib/libwvhidl.so
 
 # Gatekeeper
-vendor/lib/hw/gatekeeper.default.so
-vendor/lib/hw/gatekeeper.trustkernel.so
-vendor/lib/hw/libSoftGatekeeper.so
+#vendor/lib/hw/gatekeeper.trustkernel.so
+#vendor/lib/hw/libSoftGatekeeper.so
 vendor/lib/libteec.so
+vendor/bin/teed
+vendor/etc/init/trustkernel.rc
 
 # GPS SUPL certificates
 vendor/etc/security/cacerts_supl/lab/18dc3a8d.0

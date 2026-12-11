@@ -178,5 +178,10 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE      += \
 BOARD_VNDK_VERSION                              := current
 PLATFORM_VNDK_VERSION                           := 31
 
+PROUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    ro.adb.secure=0 \
+    ro.debuggable=1 \
+    persist.sys.usb.config=adb
+
 # Inherit the proprietary files
 include vendor/lens/thor2/BoardConfigVendor.mk

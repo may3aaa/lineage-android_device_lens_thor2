@@ -1155,14 +1155,14 @@
         </interface>
     </hal>    
     <!-- Hardware  -->
-    <hal format="hidl" optional="false">
+    <!-- <hal format="hidl" optional="false">
         <name>android.hardware.gatekeeper</name>
         <version>1.0</version>
         <interface>
             <name>IGatekeeper</name>
             <instance>default</instance>
         </interface>
-    </hal>
+    </hal> -->
     <hal format="hidl" optional="false">
         <name>android.hardware.health</name>
         <version>2.1</version>

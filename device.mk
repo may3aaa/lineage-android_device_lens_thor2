@@ -69,6 +69,9 @@ PRODUCT_PACKAGES += \
     android.hardware.audio.effect@6.0-util.vendor \
     android.hardware.audio.effect@7.0.vendor \
     android.hardware.audio.effect@7.0-util.vendor \
+    android.hardware.soundtrigger@2.1.vendor \
+    android.hardware.soundtrigger@2.2.vendor \
+    android.hardware.soundtrigger@2.3.vendor \
     audio.primary.default \
     audio.r_submix.default \
     audio.usb.default \
@@ -84,7 +87,7 @@ PRODUCT_PACKAGES += \
     libreverbwrapper \
     libvisualizer \
     libclearkeycasplugin \
-    libdrmclearkeyplugin \
+    libdrmclearkeyplugin 
 
 # Audio policy
 PRODUCT_COPY_FILES += \
@@ -113,8 +116,7 @@ PRODUCT_PACKAGES += \
     android.hardware.boot@1.0.vendor \
     android.hardware.boot@1.1.vendor \
     android.hardware.boot@1.2.vendor \
-    android.hardware.boot@1.2-impl.recovery \
-    android.hardware.gatekeeper@1.0-service
+    android.hardware.boot@1.2-impl.recovery 
 
 # Camera
 PRODUCT_PACKAGES += \
@@ -128,13 +130,15 @@ PRODUCT_PACKAGES += \
     android.hardware.camera.provider@2.4.vendor \
     android.hardware.camera.provider@2.5.vendor \
     android.hardware.camera.provider@2.6.vendor \
+    libcamera_metadata.vendor
 
 # CAS
 PRODUCT_PACKAGES += \
     android.hardware.cas.native@1.0.vendor \
     android.hardware.cas@1.0.vendor \
     android.hardware.cas@1.1.vendor \
-    android.hardware.cas@1.2.vendor 
+    android.hardware.cas@1.2.vendor \
+    libavservices_minijail_vendor
 
 # DRM
 PRODUCT_PACKAGES += \
@@ -155,6 +159,10 @@ PRODUCT_PACKAGES += \
     shell_and_utilities_recovery \
     adbd.recovery
 
+# Gatekeeper
+PRODUCT_PACKAGES += \
+    android.hardware.gatekeeper@1.0-service.software \
+
 # GNSS
 PRODUCT_PACKAGES += \
     android.hardware.gnss@1.0.vendor \
@@ -165,6 +173,7 @@ PRODUCT_PACKAGES += \
 
 # Graphics
 PRODUCT_PACKAGES += \
+    android.hardware.graphics.composer@2.1-service \
     android.hardware.graphics.composer@2.1.vendor \
     android.hardware.graphics.composer@2.1-resources.vendor \
     android.hardware.graphics.allocator@2.0.vendor \
@@ -194,8 +203,10 @@ PRODUCT_PACKAGES += \
     android.hardware.keymaster@4.1.vendor \
 	android.hardware.keymaster@4.0.vendor \
     android.hardware.keymaster@3.0.vendor \
-	libkeymaster4support.vendor \
 	libkeymaster4.vendor \
+    libkeymaster4support.vendor \
+    libkeymaster41.vendor \
+    libkeymaster4_1support.vendor \
 	libpuresoftkeymasterdevice.vendor \
 	libsoft_attestation_cert.vendor \
     android.hardware.security.keymint-V1-ndk_platform.vendor
@@ -214,6 +225,9 @@ PRODUCT_PACKAGES += \
 
 # Power
 PRODUCT_PACKAGES += \
+    vendor.mediatek.hardware.mtkpower@1.0.vendor \
+    vendor.mediatek.hardware.mtkpower@1.1.vendor \
+    vendor.mediatek.hardware.mtkpower@1.2.vendor \
     android.hardware.power@1.0.vendor \
     android.hardware.power@1.1.vendor \
     android.hardware.power@1.2.vendor \
@@ -250,7 +264,8 @@ PRODUCT_PACKAGES += \
     android.hardware.sensors@1.0.vendor \
     android.hardware.sensors@2.0-ScopedWakelock.vendor \
     android.hardware.sensors@2.0.vendor \
-    android.hardware.sensors@2.1.vendor
+    android.hardware.sensors@2.1.vendor \
+    libsensorndkbridge
 
 # Thermal
 PRODUCT_PACKAGES += \
@@ -261,7 +276,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.vibrator-service.mediatek
 
-# VNDK libraries 
+# Misc.
 PRODUCT_PACKAGES += \
     libm.vendor \
     liblog.vendor \
@@ -283,13 +298,16 @@ PRODUCT_PACKAGES += \
     libhwbinder.vendor \
     libhidltransport.vendor \
     libpuresoftkeymasterdevice.vendor \
-    libaudiofoundation.vendor
+    libaudiofoundation.vendor \
+    libstagefright_softomx_plugin.vendor 
     
 PRODUCT_PACKAGES += \
+    android.hidl.allocator@1.0.vendor \
     libcodec2_hidl@1.0.vendor \
     libcodec2_hidl@1.1.vendor \
     libcodec2_hidl@1.2.vendor \
-    libcodec2_vndk.vendor
+    libcodec2_vndk.vendor \
+    libcodec2_soft_common.vendor 
 
 PRODUCT_PACKAGES += \
     android.hardware.memtrack@1.0.vendor 
@@ -360,11 +378,6 @@ PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/vendor-ramdisk/lib/modules,$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/modules) \
     $(LOCAL_PATH)/vendor-ramdisk/first_stage_ramdisk/fstab.mt6765:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.mt6765 \
     $(LOCAL_PATH)/vendor-ramdisk/init.recovery.mt6765.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.mt6765.rc 
-
-PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
-    ro.adb.secure=0 \
-    ro.debuggable=1 \
-    persist.sys.usb.config=adb
 
 # Inherit the proprietary files
 $(call inherit-product-if-exists, vendor/lens/thor2/thor2-vendor.mk)
